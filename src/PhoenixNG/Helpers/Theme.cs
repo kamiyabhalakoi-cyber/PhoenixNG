@@ -5,6 +5,8 @@ namespace PhoenixNG.Helpers;
 
 public static class Theme
 {
+    public static event Action? Changed;
+
     public static void Apply(string theme)
     {
         var r = Application.Current.Resources;
@@ -24,6 +26,7 @@ public static class Theme
         Set(r, "GlassBg", dark ? "#8C1E1E28" : "#8CFFFFFF");
         Set(r, "GlassStroke", dark ? "#24FFFFFF" : "#BFFFFFFF");
         Set(r, "Line", dark ? "#1FFFFFFF" : "#243C3C43");
+        Set(r, "LineHover", dark ? "#40FFFFFF" : "#663C3C43");
         Set(r, "Surface", dark ? "#8C2E2E3A" : "#99FFFFFF");
         Set(r, "Ctl", dark ? "#9916161E" : "#BFFFFFFF");
         Set(r, "Inp", dark ? "#B30E0E16" : "#EBFFFFFF");
@@ -52,6 +55,7 @@ public static class Theme
         SetC(r, "InpC", dark ? "#FF14141C" : "#FFFFFFFF");
         SetC(r, "DlgC", dark ? "#FF23232E" : "#FFFFFFFF");
         SetC(r, "ShadowCol", dark ? "#FF000000" : "#FF1F2687");
+        try { Changed?.Invoke(); } catch { }
     }
 
     static LinearGradientBrush Grad(string c0, string c1, string c2, string c3)

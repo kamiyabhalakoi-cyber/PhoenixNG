@@ -18,6 +18,7 @@
             <SolidColorBrush x:Key="GlassBg" Color="#8CFFFFFF"/>
             <SolidColorBrush x:Key="GlassStroke" Color="#BFFFFFFF"/>
             <SolidColorBrush x:Key="Line" Color="#243C3C43"/>
+            <SolidColorBrush x:Key="LineHover" Color="#663C3C43"/>
             <SolidColorBrush x:Key="Surface" Color="#99FFFFFF"/>
             <SolidColorBrush x:Key="Ctl" Color="#BFFFFFFF"/>
             <SolidColorBrush x:Key="Inp" Color="#EBFFFFFF"/>
@@ -134,6 +135,7 @@
                 <Setter Property="FontSize" Value="13"/>
                 <Setter Property="Cursor" Value="Hand"/>
                 <Setter Property="SnapsToDevicePixels" Value="True"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="Button">
@@ -146,7 +148,7 @@
                             </Border>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource LineHover}"/>
                                     <Trigger.EnterActions>
                                         <BeginStoryboard>
                                             <Storyboard>
@@ -305,6 +307,7 @@
                 <Setter Property="FontSize" Value="13"/>
                 <Setter Property="MinHeight" Value="34"/>
                 <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="ComboBox">
@@ -346,10 +349,10 @@
                             </Grid>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="Tg" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                                    <Setter TargetName="Tg" Property="BorderBrush" Value="{DynamicResource LineHover}"/>
                                 </Trigger>
                                 <Trigger Property="IsDropDownOpen" Value="True">
-                                    <Setter TargetName="Tg" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                                    <Setter TargetName="Tg" Property="BorderBrush" Value="{DynamicResource LineHover}"/>
                                 </Trigger>
                                 <Trigger Property="IsEnabled" Value="False">
                                     <Setter TargetName="Tg" Property="Opacity" Value="0.5"/>

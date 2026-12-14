@@ -476,6 +476,27 @@ public partial class MainWindow : Window
         catch { try { LogoImg.Visibility = Visibility.Collapsed; } catch { } }
     }
 
+    void OnThemeChanged()
+    {
+        try { Dispatcher.Invoke(() => { RefreshLogColors(); UpdateStatus(); }); } catch { }
+    }
+
+    void RefreshLogColors()
+    {
+        TxtLog.Document.Blocks.Clear();
+        string f = (TxtLogFilter.Text ?? "").ToLowerInvariant();
+        lock (_logBuf)
+        {
+            foreach (var (line, level) in _logBuf.Where(x => f == "" || x.line.ToLowerInvariant().Contains(f)).TakeLast(2000))
+            {
+                var p = new Paragraph(new Run(line)) { Margin = new Thickness(0) };
+                p.Foreground = LogColor(new LogLine(DateTime.Now, level, line));
+                TxtLog.Document.Blocks.Add(p);
+            }
+        }
+        TxtLog.ScrollToEnd();
+    }
+
     static Brush LogColor(LogLine l)
     {
         if (l.Level == "error") return (Brush)Application.Current.FindResource("Bad");
@@ -710,18 +731,7 @@ public partial class MainWindow : Window
 
     void TxtLogFilter_Changed(object sender, TextChangedEventArgs e)
     {
-        string f = (TxtLogFilter.Text ?? "").ToLowerInvariant();
-        TxtLog.Document.Blocks.Clear();
-        lock (_logBuf)
-        {
-            foreach (var (line, level) in _logBuf.Where(x => f == "" || x.line.ToLowerInvariant().Contains(f)).TakeLast(2000))
-            {
-                var p = new Paragraph(new Run(line)) { Margin = new Thickness(0) };
-                p.Foreground = LogColor(new LogLine(DateTime.Now, level, line));
-                TxtLog.Document.Blocks.Add(p);
-            }
-        }
-        TxtLog.ScrollToEnd();
+        RefreshLogColors();
     }
 
     void CtxAdd_Click(object sender, RoutedEventArgs e) => BtnAdd_Click(sender, e);
