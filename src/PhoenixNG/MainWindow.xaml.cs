@@ -48,6 +48,7 @@ public partial class MainWindow : Window
         _cfg = Store.Load();
         Lang.Cur = _cfg.Language == "en" ? "en" : "fa";
         Theme.Apply(_cfg.Theme);
+        Theme.Changed += OnThemeChanged;
         Logger.OnLine += UiLog;
         Logger.SetLevel(_cfg.LogLevel);
         Grid.ItemsSource = _rows;
