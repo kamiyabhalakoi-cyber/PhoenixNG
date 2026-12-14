@@ -1,7 +1,7 @@
 name: Release
 
 # Publishes the real Windows EXE automatically.
-# How to release: git tag v1.0.0 && git push origin v1.0.0
+# How to release: git tag v1.2.0 && git push origin v1.2.0
 # (or run manually from the Actions tab)
 
 on:
@@ -23,7 +23,7 @@ jobs:
         with:
           dotnet-version: "8.0.x"
 
-      - name: Publish EXE (win-x64, self-contained, single-file)
+      - name: Publish full (self-contained, single-file)
         shell: pwsh
         run: >
           dotnet publish src/PhoenixNG/PhoenixNG.csproj -c Release -r win-x64
@@ -31,20 +31,32 @@ jobs:
           -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
           -o publish/PhoenixNG
 
-      - name: Download cores into package
+      - name: Publish lite (framework-dependent, tiny)
         shell: pwsh
-        run: pwsh -File scripts/download-cores.ps1 -Out publish/PhoenixNG/bin -Core all
+        run: >
+          dotnet publish src/PhoenixNG/PhoenixNG.csproj -c Release
+          --self-contained false
+          -p:PublishSingleFile=true
+          -o publish/PhoenixNG-lite
 
-      - name: Pack ZIP
+      - name: Pack ZIPs
         shell: pwsh
         run: |
           Copy-Item LICENSE, README.md publish/PhoenixNG/
+          Copy-Item LICENSE, README.md publish/PhoenixNG-lite/
           Compress-Archive -Path publish/PhoenixNG/* -DestinationPath PhoenixNG-win-x64.zip -Force
+          Compress-Archive -Path publish/PhoenixNG-lite/* -DestinationPath PhoenixNG-win-x64-lite.zip -Force
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: PhoenixNG-win-x64.zip
-          generate_release_notes: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          files: |
+            PhoenixNG-win-x64.zip
+            PhoenixNG-win-x64-lite.zip
+          body: |
+            PhoenixNG - liquid-glass Windows proxy client.
+
+            - PhoenixNG-win-x64.zip: full version, just run it (no install needed).
+            - PhoenixNG-win-x64-lite.zip: tiny download, needs .NET 8 Desktop Runtime.
+
+            Cores (Xray / sing-box / mihomo) download automatically from inside the app (Settings > Core) on first connect.

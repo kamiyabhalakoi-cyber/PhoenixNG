@@ -73,6 +73,11 @@ public partial class SettingsWindow : Window
         BtnDownload.IsEnabled = true;
     }
 
+    public void SelectCore()
+    {
+        try { TabCore.IsSelected = true; } catch { }
+    }
+
     static int IntOr(string s, int d) => int.TryParse(s.Trim(), out int v) ? v : d;
 
     void BtnOK_Click(object sender, RoutedEventArgs e)

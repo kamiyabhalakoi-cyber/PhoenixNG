@@ -50,6 +50,8 @@ public sealed class ServerItem
         "HTTP" => "#64D2FF",
         _ => "#0A84FF"
     };
+    [JsonIgnore] public string DelayColor => DelayMs < 0 ? "#8E8E93" : DelayMs < 150 ? "#22C55E" : DelayMs < 400 ? "#F59E0B" : "#EF4444";
+    [JsonIgnore] public string SpeedColor => SpeedMbps < 0 ? "#8E8E93" : "#0A84FF";
 
     public static string Fmt(long n)
     {

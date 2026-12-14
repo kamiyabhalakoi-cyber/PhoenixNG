@@ -8,6 +8,7 @@ using System.Security.Principal;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
@@ -23,7 +24,7 @@ public partial class MainWindow : Window
 {
     AppConfig _cfg;
     readonly ObservableCollection<ServerItem> _rows = new();
-    readonly List<string> _logBuf = new();
+    readonly List<(string line, string level)> _logBuf = new();
     CoreProcess? _core;
     readonly TrafficService _traffic = new();
     WinForms.NotifyIcon? _tray;
@@ -215,7 +216,7 @@ public partial class MainWindow : Window
         string line = $"[{l.Time:HH:mm:ss}] [{l.Level}] {l.Message}";
         lock (_logBuf)
         {
-            _logBuf.Add(line);
+            _logBuf.Add((line, l.Level));
             if (_logBuf.Count > 2000) _logBuf.RemoveRange(0, 500);
         }
         Dispatcher.Invoke(() =>
@@ -223,10 +224,12 @@ public partial class MainWindow : Window
             string f = (TxtLogFilter.Text ?? "").ToLowerInvariant();
             if (f == "" || line.ToLowerInvariant().Contains(f))
             {
-                TxtLog.AppendText(line + Environment.NewLine);
+                                var p = new Paragraph(new Run(line)) { Margin = new Thickness(0) };
+                p.Foreground = LogColor(l);
+                TxtLog.Document.Blocks.Add(p);
                 if (ChkAutoScroll.IsChecked != false) TxtLog.ScrollToEnd();
-                if (TxtLog.Text.Length > 200000)
-                    TxtLog.Text = TxtLog.Text.Substring(TxtLog.Text.Length - 150000);
+                while (TxtLog.Document.Blocks.Count > 2000)
+                    TxtLog.Document.Blocks.Remove(TxtLog.Document.Blocks.FirstBlock);
             }
         });
     }
@@ -265,7 +268,14 @@ public partial class MainWindow : Window
         catch (FileNotFoundException ex)
         {
             Logger.Error(ex.Message);
-            Msg(Lang.G("coremissing"));
+            var r = MessageBox.Show(Lang.G("coremissing") + "\n\nOpen Settings > Core to download it now?",
+                "PhoenixNG", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (r == MessageBoxResult.Yes)
+            {
+                var w = new SettingsWindow(_cfg) { Owner = this };
+                w.SelectCore();
+                w.ShowDialog();
+            }
             UpdateStatus();
         }
         catch (Exception ex)
@@ -450,6 +460,15 @@ public partial class MainWindow : Window
         }
     }
 
+    static Brush LogColor(LogLine l)
+    {
+        if (l.Level == "error") return (Brush)Application.Current.FindResource("Bad");
+        if (l.Level == "warning") return (Brush)Application.Current.FindResource("Warn");
+        if (l.Level == "debug") return (Brush)Application.Current.FindResource("SubText");
+        if (l.Message.Contains("[core]")) return (Brush)Application.Current.FindResource("Accent");
+        return (Brush)Application.Current.FindResource("Text");
+    }
+
     void BtnLang_Click(object sender, RoutedEventArgs e)
     {
         Lang.Cur = Lang.Cur == "fa" ? "en" : "fa";
@@ -574,7 +593,7 @@ public partial class MainWindow : Window
 
     void BtnHelp_Click(object sender, RoutedEventArgs e)
     {
-        Msg("PhoenixNG V1.0.0\nOpen-source Windows proxy client (MIT).\nCores: Xray / sing-box / mihomo.\nHotkeys: Ctrl+Shift+P show, Ctrl+Shift+S proxy, Ctrl+Shift+T TUN, Ctrl+K commands.");
+        Msg("PhoenixNG V1.2.0\nOpen-source Windows proxy client (MIT).\nCores: Xray / sing-box / mihomo.\nHotkeys: Ctrl+Shift+P show, Ctrl+Shift+S proxy, Ctrl+Shift+T TUN, Ctrl+K commands.");
     }
 
     void BtnSubs_Click(object sender, RoutedEventArgs e)
@@ -670,16 +689,21 @@ public partial class MainWindow : Window
     void BtnClearLog_Click(object sender, RoutedEventArgs e)
     {
         lock (_logBuf) _logBuf.Clear();
-        TxtLog.Clear();
+        TxtLog.Document.Blocks.Clear();
     }
 
     void TxtLogFilter_Changed(object sender, TextChangedEventArgs e)
     {
         string f = (TxtLogFilter.Text ?? "").ToLowerInvariant();
+        TxtLog.Document.Blocks.Clear();
         lock (_logBuf)
         {
-            TxtLog.Text = string.Join(Environment.NewLine,
-                _logBuf.Where(l => f == "" || l.ToLowerInvariant().Contains(f)));
+            foreach (var (line, level) in _logBuf.Where(x => f == "" || x.line.ToLowerInvariant().Contains(f)).TakeLast(2000))
+            {
+                var p = new Paragraph(new Run(line)) { Margin = new Thickness(0) };
+                p.Foreground = LogColor(new LogLine(DateTime.Now, level, line));
+                TxtLog.Document.Blocks.Add(p);
+            }
         }
         TxtLog.ScrollToEnd();
     }

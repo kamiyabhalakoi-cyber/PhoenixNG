@@ -8,6 +8,9 @@
     <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>PhoenixNG</AssemblyName>
     <RootNamespace>PhoenixNG</RootNamespace>
+    <ApplicationIcon>Assets\logo.ico</ApplicationIcon>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
   </PropertyGroup>
   <ItemGroup>
     <!-- Avoid CS0104 clashes between WinForms/Drawing and WPF type names; MainWindow uses WinForms only via alias -->
@@ -19,5 +22,8 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="QRCoder" Version="1.6.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\logo.png" />
   </ItemGroup>
 </Project>

@@ -13,6 +13,9 @@ public static class Theme
         r["BgGrad"] = dark
             ? Grad("#0B1026", "#1C1030", "#0E2233", "#0B1F1A")
             : Grad("#E8F1FF", "#F3E9FF", "#FFEEF5", "#E6FFF4");
+        r["GhostGrad"] = dark
+            ? Ghost("#2EFFFFFF", "#14FFFFFF")
+            : Ghost("#D9FFFFFF", "#8CFFFFFF");
 
         Set(r, "Blob1", dark ? "#14315C" : "#BCD7FF");
         Set(r, "Blob2", dark ? "#3B1D5E" : "#E3C8FF");
@@ -66,6 +69,10 @@ public static class Theme
     }
 
     static Color C(string hex) => (Color)ColorConverter.ConvertFromString(hex)!;
+
+    static LinearGradientBrush Ghost(string a, string b) => new(
+        new GradientStopCollection { new GradientStop(C(a), 0), new GradientStop(C(b), 1) },
+        new Point(0.5, 0), new Point(0.5, 1));
 
     static void Set(ResourceDictionary r, string key, string hex)
     {

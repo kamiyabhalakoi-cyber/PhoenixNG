@@ -41,6 +41,10 @@
                 <GradientStop Color="#2E9BFF" Offset="0"/>
                 <GradientStop Color="#007AFF" Offset="1"/>
             </LinearGradientBrush>
+            <LinearGradientBrush x:Key="GhostGrad" StartPoint="0.5,0" EndPoint="0.5,1">
+                <GradientStop Color="#D9FFFFFF" Offset="0"/>
+                <GradientStop Color="#8CFFFFFF" Offset="1"/>
+            </LinearGradientBrush>
             <!-- legacy keys (dialogs + code-behind) -->
             <SolidColorBrush x:Key="Bg0" Color="#F2F4F9"/>
             <SolidColorBrush x:Key="Bg1" Color="#FFFFFF"/>
@@ -121,7 +125,7 @@
 
             <!-- ===== buttons ===== -->
             <Style TargetType="Button">
-                <Setter Property="Background" Value="{DynamicResource Ctl}"/>
+                <Setter Property="Background" Value="{DynamicResource GhostGrad}"/>
                 <Setter Property="Foreground" Value="{DynamicResource Text}"/>
                 <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
                 <Setter Property="BorderThickness" Value="1"/>

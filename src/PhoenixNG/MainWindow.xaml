@@ -2,6 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="PhoenixNG" Height="760" Width="1240" MinHeight="580" MinWidth="960"
+        Icon="Assets/logo.ico"
         Background="{DynamicResource BgGrad}"
         FontFamily="Segoe UI" WindowStartupLocation="CenterScreen"
         Closing="Window_Closing" KeyDown="Window_KeyDown">
@@ -47,13 +48,15 @@
                 <DockPanel LastChildFill="False">
                     <Border Width="38" Height="38" CornerRadius="12" Background="{StaticResource LogoGrad}" DockPanel.Dock="Left">
                         <Border.Effect><DropShadowEffect Color="#0A84FF" Opacity="0.4" BlurRadius="14" ShadowDepth="4" Direction="270"/></Border.Effect>
-                        <TextBlock Text="◉" Foreground="White" FontWeight="Bold" FontSize="19" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Image Width="38" Height="38" Source="Assets/logo.png" Stretch="UniformToFill">
+                            <Image.Clip><RectangleGeometry Rect="0,0,38,38" RadiusX="12" RadiusY="12"/></Image.Clip>
+                        </Image>
                     </Border>
                     <StackPanel Orientation="Vertical" DockPanel.Dock="Left" Margin="10,0,0,0" VerticalAlignment="Center">
                         <TextBlock Text="PhoenixNG" FontWeight="Bold" FontSize="14"/>
                         <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
                             <Border Style="{StaticResource Chip}" Margin="0,0,6,0">
-                                <TextBlock x:Name="LblVer" Text="V1.1.0" Foreground="{DynamicResource AccTint}" FontSize="11" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="LblVer" Text="V1.2.0" Foreground="{DynamicResource AccTint}" FontSize="11" FontWeight="SemiBold"/>
                             </Border>
                             <Border Style="{StaticResource Chip}" Margin="0">
                                 <TextBlock x:Name="LblAdmin" Text="" Foreground="{DynamicResource SubText}" FontSize="11"/>
@@ -158,8 +161,20 @@
                         <DataGridTextColumn Header="Transport" Binding="{Binding Transport}" Width="80"/>
                         <DataGridTextColumn Header="TLS" Binding="{Binding Tls}" Width="60"/>
                         <DataGridTextColumn Header="Sub" Binding="{Binding SubGroup}" Width="110"/>
-                        <DataGridTextColumn Header="Delay" Binding="{Binding DelayText}" Width="80"/>
-                        <DataGridTextColumn Header="Speed" Binding="{Binding SpeedText}" Width="70"/>
+                        <DataGridTemplateColumn Header="Delay" Width="80">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding DelayText}" Foreground="{Binding DelayColor}" FontWeight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="Speed" Width="70">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding SpeedText}" Foreground="{Binding SpeedColor}" FontWeight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
                         <DataGridTextColumn Header="Total up" Binding="{Binding TotalUpText}" Width="90"/>
                         <DataGridTextColumn Header="Total down" Binding="{Binding TotalDownText}" Width="90"/>
                     </DataGrid.Columns>
@@ -196,8 +211,15 @@
                         <CheckBox x:Name="ChkAutoRef" Content="Auto refresh" IsChecked="True"/>
                         <CheckBox x:Name="ChkAutoScroll" Content="Auto scroll" IsChecked="True"/>
                     </StackPanel>
-                    <TextBox Grid.Row="1" x:Name="TxtLog" IsReadOnly="True" AcceptsReturn="True"
-                             VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="12"/>
+                    <Border Grid.Row="1" CornerRadius="12" Background="{DynamicResource Inp}" BorderBrush="{DynamicResource Line}" BorderThickness="1" Padding="4" Margin="3">
+                        <RichTextBox x:Name="TxtLog" IsReadOnly="True" BorderThickness="0" Background="Transparent"
+                                     VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="12" Foreground="{DynamicResource Text}">
+                            <RichTextBox.Resources>
+                                <Style TargetType="Paragraph"><Setter Property="Margin" Value="0"/></Style>
+                            </RichTextBox.Resources>
+                            <FlowDocument><Paragraph><Run Text=""/></Paragraph></FlowDocument>
+                        </RichTextBox>
+                    </Border>
                 </Grid>
             </Border>
 
