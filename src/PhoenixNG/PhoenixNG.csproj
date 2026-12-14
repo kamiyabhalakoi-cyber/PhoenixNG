@@ -10,8 +10,9 @@
     <RootNamespace>PhoenixNG</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <!-- Avoid CS0104 clashes between WinForms and WPF type names; MainWindow uses WinForms only via alias -->
+    <!-- Avoid CS0104 clashes between WinForms/Drawing and WPF type names; MainWindow uses WinForms only via alias -->
     <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\PhoenixNG.Core\PhoenixNG.Core.csproj" />
