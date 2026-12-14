@@ -56,7 +56,7 @@
                         <TextBlock Text="PhoenixNG" FontWeight="Bold" FontSize="14"/>
                         <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
                             <Border Style="{StaticResource Chip}" Margin="0,0,6,0">
-                                <TextBlock x:Name="LblVer" Text="V1.2.2" Foreground="{DynamicResource AccTint}" FontSize="11" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="LblVer" Text="V1.3.0" Foreground="{DynamicResource AccTint}" FontSize="11" FontWeight="SemiBold"/>
                             </Border>
                             <Border Style="{StaticResource Chip}" Margin="0">
                                 <TextBlock x:Name="LblAdmin" Text="" Foreground="{DynamicResource SubText}" FontSize="11"/>
@@ -83,9 +83,7 @@
             <!-- filter bar -->
             <Border Grid.Row="2" Style="{StaticResource GlassCard}" Padding="8,6">
                 <StackPanel Orientation="Horizontal">
-                    <Border Style="{StaticResource InputWrap}" Width="150">
-                        <ComboBox x:Name="CmbGroup" SelectionChanged="CmbGroup_Changed" Background="Transparent" BorderThickness="0" Margin="0"/>
-                    </Border>
+                    <ComboBox x:Name="CmbGroup" Width="150" SelectionChanged="CmbGroup_Changed"/>
                     <Button x:Name="BtnEdit" Content="✎" Click="BtnEdit_Click" Style="{StaticResource ToolBtn}" ToolTip="Edit"/>
                     <Button x:Name="BtnAdd" Content="＋ Add" Click="BtnAdd_Click" Style="{StaticResource PrimaryBtn}"/>
                     <TextBox x:Name="TxtFilter" Width="240" KeyDown="TxtFilter_KeyDown" ToolTip="Search"/>
@@ -137,7 +135,7 @@
             <Border Grid.Row="4" Style="{StaticResource GlassCard}" Padding="8">
                 <DataGrid x:Name="Grid" AutoGenerateColumns="False" IsReadOnly="True"
                           SelectionMode="Single" MouseDoubleClick="Grid_DoubleClick"
-                          Background="Transparent" BorderThickness="0" BorderBrush="{x:Null}"
+                          Background="Transparent" Foreground="{DynamicResource Text}" BorderThickness="0" BorderBrush="{x:Null}"
                           GridLinesVisibility="None" HeadersVisibility="Column" RowHeaderWidth="0"
                           RowBackground="Transparent" AlternatingRowBackground="Transparent">
                     <DataGrid.Resources>
@@ -204,9 +202,7 @@
                     </Grid.RowDefinitions>
                     <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,6">
                         <TextBox x:Name="TxtLogFilter" Width="220" TextChanged="TxtLogFilter_Changed"/>
-                        <Border Style="{StaticResource InputWrap}" Width="130">
-                            <ComboBox x:Name="CmbLogLevel" SelectionChanged="CmbLogLevel_Changed" Background="Transparent" BorderThickness="0" Margin="0"/>
-                        </Border>
+                        <ComboBox x:Name="CmbLogLevel" Width="130" SelectionChanged="CmbLogLevel_Changed"/>
                         <Button x:Name="BtnClearLog" Content="Clear" Click="BtnClearLog_Click"/>
                         <CheckBox x:Name="ChkAutoRef" Content="Auto refresh" IsChecked="True"/>
                         <CheckBox x:Name="ChkAutoScroll" Content="Auto scroll" IsChecked="True"/>
@@ -238,18 +234,14 @@
                     <StatusBarItem>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock x:Name="LblProxy" Text="Proxy" Margin="0,0,4,0"/>
-                            <Border Style="{StaticResource InputWrap}" Width="190">
-                                <ComboBox x:Name="CmbProxy" SelectionChanged="CmbProxy_Changed" Background="Transparent" BorderThickness="0" Margin="0"/>
-                            </Border>
+                            <ComboBox x:Name="CmbProxy" Width="190" SelectionChanged="CmbProxy_Changed"/>
                         </StackPanel>
                     </StatusBarItem>
                     <Separator/>
                     <StatusBarItem>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock x:Name="LblRoute" Text="Routing" Margin="0,0,4,0"/>
-                            <Border Style="{StaticResource InputWrap}" Width="170">
-                                <ComboBox x:Name="CmbRoute" SelectionChanged="CmbRoute_Changed" Background="Transparent" BorderThickness="0" Margin="0"/>
-                            </Border>
+                            <ComboBox x:Name="CmbRoute" Width="170" SelectionChanged="CmbRoute_Changed"/>
                         </StackPanel>
                     </StatusBarItem>
                     <Separator/>
