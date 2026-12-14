@@ -468,6 +468,14 @@ public partial class MainWindow : Window
 
     void BtnPal_Click(object sender, RoutedEventArgs e) => OpenPalette();
 
+    void Fab_Click(object sender, RoutedEventArgs e)
+    {
+        if (_core is { IsRunning: true }) { Disconnect(); return; }
+        var s = Sel ?? _cfg.Servers.FirstOrDefault(x => x.Id == _cfg.ActiveServerId) ?? _cfg.Servers.FirstOrDefault();
+        if (s != null) _ = ActivateAsync(s);
+        else BtnAdd_Click(sender, e);
+    }
+
     void BtnAdd_Click(object sender, RoutedEventArgs e)
     {
         var w = new AddServerWindow(null) { Owner = this };

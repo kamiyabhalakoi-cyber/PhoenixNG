@@ -37,6 +37,19 @@ public sealed class ServerItem
     [JsonIgnore] public string SpeedText => SpeedMbps < 0 ? "—" : SpeedMbps.ToString("F1");
     [JsonIgnore] public string TotalUpText => Fmt(TotalUp);
     [JsonIgnore] public string TotalDownText => Fmt(TotalDown);
+    [JsonIgnore] public string TagColor => Type switch
+    {
+        "VLESS" => "#0A84FF",
+        "VMess" => "#7D5CFF",
+        "Trojan" => "#FF6482",
+        "SS" => "#22C55E",
+        "HY2" => "#F59E0B",
+        "TUIC" => "#06B6D4",
+        "WG" => "#EF4444",
+        "Socks" => "#8E8E93",
+        "HTTP" => "#64D2FF",
+        _ => "#0A84FF"
+    };
 
     public static string Fmt(long n)
     {

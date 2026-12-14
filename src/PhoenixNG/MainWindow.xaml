@@ -1,149 +1,244 @@
 <Window x:Class="PhoenixNG.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="PhoenixNG" Height="740" Width="1220" MinHeight="560" MinWidth="940"
-        Background="{DynamicResource Bg0}" Foreground="{DynamicResource Text}"
+        Title="PhoenixNG" Height="760" Width="1240" MinHeight="580" MinWidth="960"
+        Background="{DynamicResource BgGrad}"
         FontFamily="Segoe UI" WindowStartupLocation="CenterScreen"
         Closing="Window_Closing" KeyDown="Window_KeyDown">
-    <Grid Margin="10">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="2*"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="0.9*"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
+    <Grid>
+        <!-- ambient background blobs -->
+        <Canvas IsHitTestVisible="False">
+            <Ellipse Width="480" Height="480" Canvas.Left="-110" Canvas.Top="-150" Fill="{DynamicResource Blob1}" Opacity="0.6">
+                <Ellipse.Effect><BlurEffect Radius="70"/></Ellipse.Effect>
+            </Ellipse>
+            <Ellipse Width="420" Height="420" Canvas.Right="-90" Canvas.Bottom="-150" Fill="{DynamicResource Blob2}" Opacity="0.6">
+                <Ellipse.Effect><BlurEffect Radius="70"/></Ellipse.Effect>
+            </Ellipse>
+            <Ellipse Width="340" Height="340" Canvas.Left="640" Canvas.Top="180" Fill="{DynamicResource Blob3}" Opacity="0.55">
+                <Ellipse.Effect><BlurEffect Radius="70"/></Ellipse.Effect>
+            </Ellipse>
+            <Ellipse Width="300" Height="300" Canvas.Left="260" Canvas.Bottom="40" Fill="{DynamicResource Blob4}" Opacity="0.55">
+                <Ellipse.Effect><BlurEffect Radius="70"/></Ellipse.Effect>
+            </Ellipse>
+        </Canvas>
 
-        <DockPanel Grid.Row="0" LastChildFill="False">
-            <TextBlock Text="◉ PhoenixNG" FontWeight="Bold" FontSize="16" Foreground="{DynamicResource Accent}" Margin="0,0,10,0" DockPanel.Dock="Left"/>
-            <TextBlock x:Name="LblVer" Text="V1.0.0" Foreground="{DynamicResource SubText}" Margin="0,0,10,0" DockPanel.Dock="Left"/>
-            <TextBlock x:Name="LblAdmin" Text="" Foreground="{DynamicResource SubText}" DockPanel.Dock="Left"/>
-            <Button x:Name="BtnLang" Content="EN" Click="BtnLang_Click" DockPanel.Dock="Right"/>
-            <Button x:Name="BtnTheme" Content="☾" Click="BtnTheme_Click" DockPanel.Dock="Right"/>
-            <Button x:Name="BtnPal" Content="⌘K" Click="BtnPal_Click" DockPanel.Dock="Right"/>
-        </DockPanel>
+        <Grid Margin="12,10">
+            <Grid.Triggers>
+                <EventTrigger RoutedEvent="Loaded">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.35"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Grid.Triggers>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="2*"/>
+                <RowDefinition Height="1.05*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="1" Orientation="Horizontal">
-            <Button x:Name="BtnSubs" Content="Subscription" Click="BtnSubs_Click"/>
-            <Button x:Name="BtnRouting" Content="Routing" Click="BtnRouting_Click"/>
-            <Button x:Name="BtnSettings" Content="Settings" Click="BtnSettings_Click"/>
-            <Button x:Name="BtnHelp" Content="Help" Click="BtnHelp_Click"/>
-            <Button x:Name="BtnReload" Content="Reload" Click="BtnReload_Click"/>
-        </StackPanel>
+            <!-- top bar -->
+            <Border Grid.Row="0" Style="{StaticResource GlassCard}" Padding="12,8">
+                <DockPanel LastChildFill="False">
+                    <Border Width="38" Height="38" CornerRadius="12" Background="{StaticResource LogoGrad}" DockPanel.Dock="Left">
+                        <Border.Effect><DropShadowEffect Color="#0A84FF" Opacity="0.4" BlurRadius="14" ShadowDepth="4" Direction="270"/></Border.Effect>
+                        <TextBlock Text="◉" Foreground="White" FontWeight="Bold" FontSize="19" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel Orientation="Vertical" DockPanel.Dock="Left" Margin="10,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="PhoenixNG" FontWeight="Bold" FontSize="14"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                            <Border Style="{StaticResource Chip}" Margin="0,0,6,0">
+                                <TextBlock x:Name="LblVer" Text="V1.1.0" Foreground="{DynamicResource AccTint}" FontSize="11" FontWeight="SemiBold"/>
+                            </Border>
+                            <Border Style="{StaticResource Chip}" Margin="0">
+                                <TextBlock x:Name="LblAdmin" Text="" Foreground="{DynamicResource SubText}" FontSize="11"/>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                    <Button x:Name="BtnLang" Content="EN" Click="BtnLang_Click" DockPanel.Dock="Right"/>
+                    <Button x:Name="BtnTheme" Content="☾" Click="BtnTheme_Click" DockPanel.Dock="Right" Style="{StaticResource ToolBtn}"/>
+                    <Button x:Name="BtnPal" Content="⌘K" Click="BtnPal_Click" DockPanel.Dock="Right" Style="{StaticResource ToolBtn}"/>
+                </DockPanel>
+            </Border>
 
-        <StackPanel Grid.Row="2" Orientation="Horizontal">
-            <ComboBox x:Name="CmbGroup" Width="130" SelectionChanged="CmbGroup_Changed"/>
-            <Button x:Name="BtnEdit" Content="✎" Click="BtnEdit_Click"/>
-            <Button x:Name="BtnAdd" Content="＋ Add" Click="BtnAdd_Click"/>
-            <TextBox x:Name="TxtFilter" Width="240" KeyDown="TxtFilter_KeyDown"/>
-            <Button x:Name="BtnPing" Content="Ping" Click="BtnPing_Click"/>
-            <Button x:Name="BtnSpeed" Content="Speed" Click="BtnSpeed_Click"/>
-            <Button x:Name="BtnBest" Content="Best" Click="BtnBest_Click"/>
-            <Button x:Name="BtnStats" Content="Stats" Click="BtnStats_Click"/>
-            <TextBlock x:Name="LblCount" Text="" Foreground="{DynamicResource SubText}" Margin="8,0,0,0"/>
-        </StackPanel>
-
-        <Border Grid.Row="3" x:Name="StatsPanel" CornerRadius="10" Background="{DynamicResource Card}"
-                BorderBrush="{DynamicResource CardBorder}" BorderThickness="1" Padding="10,6" Margin="0,4">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <StackPanel Grid.Column="0" Margin="0,0,24,0">
-                    <TextBlock x:Name="LblUpK" Text="Uptime" Foreground="{DynamicResource SubText}" FontSize="11"/>
-                    <TextBlock x:Name="LblUpV" Text="--:--:--" FontWeight="Bold" FontSize="15"/>
+            <!-- toolbar -->
+            <Border Grid.Row="1" Style="{StaticResource GlassCard}" Padding="8,6">
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="BtnSubs" Content="Subscription" Click="BtnSubs_Click"/>
+                    <Button x:Name="BtnRouting" Content="Routing" Click="BtnRouting_Click"/>
+                    <Button x:Name="BtnSettings" Content="Settings" Click="BtnSettings_Click"/>
+                    <Button x:Name="BtnHelp" Content="Help" Click="BtnHelp_Click"/>
+                    <Button x:Name="BtnReload" Content="Reload" Click="BtnReload_Click"/>
                 </StackPanel>
-                <StackPanel Grid.Column="1" Margin="0,0,24,0">
-                    <TextBlock x:Name="LblSDnK" Text="Down" Foreground="{DynamicResource SubText}" FontSize="11"/>
-                    <TextBlock x:Name="LblSDnV" Text="0 B" FontWeight="Bold" FontSize="15"/>
-                </StackPanel>
-                <StackPanel Grid.Column="2" Margin="0,0,24,0">
-                    <TextBlock x:Name="LblSUpK" Text="Up" Foreground="{DynamicResource SubText}" FontSize="11"/>
-                    <TextBlock x:Name="LblSUpV" Text="0 B" FontWeight="Bold" FontSize="15"/>
-                </StackPanel>
-                <Canvas Grid.Column="3" x:Name="Chart" Height="54" Background="Transparent">
-                    <Polyline x:Name="PlDown" Stroke="#0A84FF" StrokeThickness="2"/>
-                    <Polyline x:Name="PlUp" Stroke="#22C55E" StrokeThickness="2"/>
-                </Canvas>
-            </Grid>
-        </Border>
+            </Border>
 
-        <DataGrid Grid.Row="4" x:Name="Grid" Margin="0,4" AutoGenerateColumns="False" IsReadOnly="True"
-                  SelectionMode="Single" MouseDoubleClick="Grid_DoubleClick"
-                  Background="{DynamicResource Card}" Foreground="{DynamicResource Text}"
-                  RowBackground="{DynamicResource Card}" AlternatingRowBackground="{DynamicResource Bg1}"
-                  HeadersVisibility="Column" BorderBrush="{DynamicResource CardBorder}">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="Type" Binding="{Binding Type}" Width="70"/>
-                <DataGridTextColumn Header="Remarks" Binding="{Binding Remarks}" Width="*"/>
-                <DataGridTextColumn Header="Address" Binding="{Binding Address}" Width="150"/>
-                <DataGridTextColumn Header="Port" Binding="{Binding Port}" Width="60"/>
-                <DataGridTextColumn Header="Transport" Binding="{Binding Transport}" Width="80"/>
-                <DataGridTextColumn Header="TLS" Binding="{Binding Tls}" Width="60"/>
-                <DataGridTextColumn Header="Sub" Binding="{Binding SubGroup}" Width="110"/>
-                <DataGridTextColumn Header="Delay" Binding="{Binding DelayText}" Width="80"/>
-                <DataGridTextColumn Header="Speed" Binding="{Binding SpeedText}" Width="70"/>
-                <DataGridTextColumn Header="Total up" Binding="{Binding TotalUpText}" Width="90"/>
-                <DataGridTextColumn Header="Total down" Binding="{Binding TotalDownText}" Width="90"/>
-            </DataGrid.Columns>
-            <DataGrid.ContextMenu>
-                <ContextMenu>
-                    <MenuItem Header="Add server" Click="CtxAdd_Click"/>
-                    <MenuItem Header="Import from clipboard" Click="CtxImport_Click"/>
-                    <MenuItem Header="Copy link" Click="CtxCopy_Click"/>
-                    <MenuItem Header="Set as active server" FontWeight="Bold" Click="CtxActive_Click"/>
-                    <MenuItem Header="Remove" Click="CtxRemove_Click"/>
+            <!-- filter bar -->
+            <Border Grid.Row="2" Style="{StaticResource GlassCard}" Padding="8,6">
+                <StackPanel Orientation="Horizontal">
+                    <Border Style="{StaticResource InputWrap}" Width="150">
+                        <ComboBox x:Name="CmbGroup" SelectionChanged="CmbGroup_Changed" Background="Transparent" BorderThickness="0" Margin="0"/>
+                    </Border>
+                    <Button x:Name="BtnEdit" Content="✎" Click="BtnEdit_Click" Style="{StaticResource ToolBtn}" ToolTip="Edit"/>
+                    <Button x:Name="BtnAdd" Content="＋ Add" Click="BtnAdd_Click" Style="{StaticResource PrimaryBtn}"/>
+                    <TextBox x:Name="TxtFilter" Width="240" KeyDown="TxtFilter_KeyDown" ToolTip="Search"/>
+                    <Button x:Name="BtnPing" Content="Ping" Click="BtnPing_Click"/>
+                    <Button x:Name="BtnSpeed" Content="Speed" Click="BtnSpeed_Click"/>
+                    <Button x:Name="BtnBest" Content="Best" Click="BtnBest_Click"/>
+                    <Button x:Name="BtnStats" Content="Stats" Click="BtnStats_Click"/>
+                    <TextBlock x:Name="LblCount" Text="" Foreground="{DynamicResource SubText}" Margin="8,0,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- stats -->
+            <Border Grid.Row="3" x:Name="StatsPanel" Style="{StaticResource GlassCard}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" Style="{StaticResource StatCard}">
+                        <StackPanel>
+                            <TextBlock x:Name="LblUpK" Text="Uptime" Foreground="{DynamicResource SubText}" FontSize="11"/>
+                            <TextBlock x:Name="LblUpV" Text="--:--:--" FontWeight="Bold" FontSize="15"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource StatCard}">
+                        <StackPanel>
+                            <TextBlock x:Name="LblSDnK" Text="Down" Foreground="{DynamicResource SubText}" FontSize="11"/>
+                            <TextBlock x:Name="LblSDnV" Text="0 B" FontWeight="Bold" FontSize="15"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="2" Style="{StaticResource StatCard}">
+                        <StackPanel>
+                            <TextBlock x:Name="LblSUpK" Text="Up" Foreground="{DynamicResource SubText}" FontSize="11"/>
+                            <TextBlock x:Name="LblSUpV" Text="0 B" FontWeight="Bold" FontSize="15"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="3" Style="{StaticResource StatCard}" Margin="0">
+                        <Canvas x:Name="Chart" Height="54" Background="Transparent" ClipToBounds="True">
+                            <Polyline x:Name="PlDown" Stroke="#0A84FF" StrokeThickness="2"/>
+                            <Polyline x:Name="PlUp" Stroke="#22C55E" StrokeThickness="2"/>
+                        </Canvas>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- servers grid -->
+            <Border Grid.Row="4" Style="{StaticResource GlassCard}" Padding="8">
+                <DataGrid x:Name="Grid" AutoGenerateColumns="False" IsReadOnly="True"
+                          SelectionMode="Single" MouseDoubleClick="Grid_DoubleClick"
+                          Background="Transparent" BorderThickness="0" BorderBrush="{x:Null}"
+                          GridLinesVisibility="None" HeadersVisibility="Column" RowHeaderWidth="0"
+                          RowBackground="Transparent" AlternatingRowBackground="Transparent">
+                    <DataGrid.Resources>
+                        <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="Transparent"/>
+                        <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="{DynamicResource TextC}"/>
+                        <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="{DynamicResource RowHoverC}"/>
+                    </DataGrid.Resources>
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Header="Type" Width="90">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border CornerRadius="10" Padding="10,2" Background="{Binding TagColor}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Type}" Foreground="White" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="Remarks" Binding="{Binding Remarks}" Width="*"/>
+                        <DataGridTextColumn Header="Address" Binding="{Binding Address}" Width="150"/>
+                        <DataGridTextColumn Header="Port" Binding="{Binding Port}" Width="60"/>
+                        <DataGridTextColumn Header="Transport" Binding="{Binding Transport}" Width="80"/>
+                        <DataGridTextColumn Header="TLS" Binding="{Binding Tls}" Width="60"/>
+                        <DataGridTextColumn Header="Sub" Binding="{Binding SubGroup}" Width="110"/>
+                        <DataGridTextColumn Header="Delay" Binding="{Binding DelayText}" Width="80"/>
+                        <DataGridTextColumn Header="Speed" Binding="{Binding SpeedText}" Width="70"/>
+                        <DataGridTextColumn Header="Total up" Binding="{Binding TotalUpText}" Width="90"/>
+                        <DataGridTextColumn Header="Total down" Binding="{Binding TotalDownText}" Width="90"/>
+                    </DataGrid.Columns>
+                    <DataGrid.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem Header="Add server" Click="CtxAdd_Click"/>
+                            <MenuItem Header="Import from clipboard" Click="CtxImport_Click"/>
+                            <MenuItem Header="Copy link" Click="CtxCopy_Click"/>
+                            <MenuItem Header="Set as active server" FontWeight="Bold" Click="CtxActive_Click"/>
+                            <MenuItem Header="Remove" Click="CtxRemove_Click"/>
+                            <Separator/>
+                            <MenuItem Header="Test delay" Click="CtxPing_Click"/>
+                            <MenuItem Header="Test speed" Click="BtnSpeed_Click"/>
+                            <MenuItem Header="Show QR / Share" Click="CtxShare_Click"/>
+                            <MenuItem Header="Copy share link" Click="CtxCopy_Click"/>
+                        </ContextMenu>
+                    </DataGrid.ContextMenu>
+                </DataGrid>
+            </Border>
+
+            <!-- log card -->
+            <Border Grid.Row="5" Style="{StaticResource GlassCard}" Padding="8">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,6">
+                        <TextBox x:Name="TxtLogFilter" Width="220" TextChanged="TxtLogFilter_Changed"/>
+                        <Border Style="{StaticResource InputWrap}" Width="130">
+                            <ComboBox x:Name="CmbLogLevel" SelectionChanged="CmbLogLevel_Changed" Background="Transparent" BorderThickness="0" Margin="0"/>
+                        </Border>
+                        <Button x:Name="BtnClearLog" Content="Clear" Click="BtnClearLog_Click"/>
+                        <CheckBox x:Name="ChkAutoRef" Content="Auto refresh" IsChecked="True"/>
+                        <CheckBox x:Name="ChkAutoScroll" Content="Auto scroll" IsChecked="True"/>
+                    </StackPanel>
+                    <TextBox Grid.Row="1" x:Name="TxtLog" IsReadOnly="True" AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="12"/>
+                </Grid>
+            </Border>
+
+            <!-- status bar -->
+            <Border Grid.Row="6" Style="{StaticResource GlassCard}" Padding="8,4" Margin="0">
+                <StatusBar>
+                    <StatusBarItem><TextBlock x:Name="TxtLocal" Text="Local"/></StatusBarItem>
                     <Separator/>
-                    <MenuItem Header="Test delay" Click="CtxPing_Click"/>
-                    <MenuItem Header="Test speed" Click="BtnSpeed_Click"/>
-                    <MenuItem Header="Show QR / Share" Click="CtxShare_Click"/>
-                    <MenuItem Header="Copy share link" Click="CtxCopy_Click"/>
-                </ContextMenu>
-            </DataGrid.ContextMenu>
-        </DataGrid>
+                    <StatusBarItem>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="LblTun" Text="TUN" Margin="0,0,4,0"/>
+                            <CheckBox x:Name="ChkTun" Checked="ChkTun_Changed" Unchecked="ChkTun_Changed"/>
+                        </StackPanel>
+                    </StatusBarItem>
+                    <Separator/>
+                    <StatusBarItem>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="LblProxy" Text="Proxy" Margin="0,0,4,0"/>
+                            <Border Style="{StaticResource InputWrap}" Width="190">
+                                <ComboBox x:Name="CmbProxy" SelectionChanged="CmbProxy_Changed" Background="Transparent" BorderThickness="0" Margin="0"/>
+                            </Border>
+                        </StackPanel>
+                    </StatusBarItem>
+                    <Separator/>
+                    <StatusBarItem>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="LblRoute" Text="Routing" Margin="0,0,4,0"/>
+                            <Border Style="{StaticResource InputWrap}" Width="170">
+                                <ComboBox x:Name="CmbRoute" SelectionChanged="CmbRoute_Changed" Background="Transparent" BorderThickness="0" Margin="0"/>
+                            </Border>
+                        </StackPanel>
+                    </StatusBarItem>
+                    <Separator/>
+                    <StatusBarItem><TextBlock x:Name="TxtStatus" Text=""/></StatusBarItem>
+                </StatusBar>
+            </Border>
+        </Grid>
 
-        <StackPanel Grid.Row="5" Orientation="Horizontal">
-            <TextBox x:Name="TxtLogFilter" Width="220" TextChanged="TxtLogFilter_Changed"/>
-            <ComboBox x:Name="CmbLogLevel" Width="110" SelectionChanged="CmbLogLevel_Changed"/>
-            <Button x:Name="BtnClearLog" Content="Clear" Click="BtnClearLog_Click"/>
-            <CheckBox x:Name="ChkAutoRef" Content="Auto refresh" IsChecked="True"/>
-            <CheckBox x:Name="ChkAutoScroll" Content="Auto scroll" IsChecked="True"/>
-        </StackPanel>
-
-        <TextBox Grid.Row="6" x:Name="TxtLog" Margin="0,4" IsReadOnly="True" AcceptsReturn="True"
-                 VerticalScrollBarVisibility="Auto" FontFamily="Consolas"/>
-
-        <StatusBar Grid.Row="7">
-            <StatusBarItem><TextBlock x:Name="TxtLocal" Text="Local"/></StatusBarItem>
-            <Separator/>
-            <StatusBarItem>
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock x:Name="LblTun" Text="TUN" Margin="0,0,4,0"/>
-                    <CheckBox x:Name="ChkTun" Checked="ChkTun_Changed" Unchecked="ChkTun_Changed"/>
-                </StackPanel>
-            </StatusBarItem>
-            <Separator/>
-            <StatusBarItem>
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock x:Name="LblProxy" Text="Proxy" Margin="0,0,4,0"/>
-                    <ComboBox x:Name="CmbProxy" Width="170" SelectionChanged="CmbProxy_Changed"/>
-                </StackPanel>
-            </StatusBarItem>
-            <Separator/>
-            <StatusBarItem>
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock x:Name="LblRoute" Text="Routing" Margin="0,0,4,0"/>
-                    <ComboBox x:Name="CmbRoute" Width="150" SelectionChanged="CmbRoute_Changed"/>
-                </StackPanel>
-            </StatusBarItem>
-            <Separator/>
-            <StatusBarItem><TextBlock x:Name="TxtStatus" Text=""/></StatusBarItem>
-        </StatusBar>
+        <!-- quick connect FAB -->
+        <Button x:Name="Fab" Style="{StaticResource FabBtn}" Content="⏻" Click="Fab_Click"
+                HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,26,110"
+                ToolTip="Connect / Disconnect"/>
     </Grid>
 </Window>
