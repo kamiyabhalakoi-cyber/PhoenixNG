@@ -12,6 +12,7 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using PhoenixNG.Core;
 using PhoenixNG.Helpers;
@@ -43,6 +44,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        LoadLogo();
         _cfg = Store.Load();
         Lang.Cur = _cfg.Language == "en" ? "en" : "fa";
         Theme.Apply(_cfg.Theme);
@@ -458,6 +460,20 @@ public partial class MainWindow : Window
                 }
                 break;
         }
+    }
+
+    void LoadLogo()
+    {
+        try
+        {
+            var bmp = new BitmapImage();
+            bmp.BeginInit();
+            bmp.UriSource = new Uri("pack://application:,,,/Assets/logo.png", UriKind.Absolute);
+            bmp.CacheOption = BitmapCacheOption.OnLoad;
+            bmp.EndInit();
+            LogoImg.Source = bmp;
+        }
+        catch { try { LogoImg.Visibility = Visibility.Collapsed; } catch { } }
     }
 
     static Brush LogColor(LogLine l)
