@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <Authors>PhoenixNG Contributors</Authors>
+    <Company>PhoenixNG</Company>
+    <Copyright>Copyright (c) 2026</Copyright>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+</Project>

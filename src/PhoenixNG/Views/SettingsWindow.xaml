@@ -1,0 +1,116 @@
+<Window x:Class="PhoenixNG.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Settings" Height="580" Width="700"
+        Background="{DynamicResource Bg0}" Foreground="{DynamicResource Text}"
+        FontFamily="Segoe UI" WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TabControl Grid.Row="0" Background="{DynamicResource Bg0}" BorderBrush="{DynamicResource CardBorder}">
+            <TabItem x:Name="TabGen" Header="General">
+                <StackPanel Margin="10">
+                    <StackPanel Orientation="Horizontal" Margin="0,4">
+                        <TextBlock Text="Language" Width="150"/>
+                        <ComboBox x:Name="CmbLang" Width="180"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,4">
+                        <TextBlock Text="Theme" Width="150"/>
+                        <ComboBox x:Name="CmbTheme" Width="180"/>
+                    </StackPanel>
+                    <CheckBox x:Name="ChkAutoStart" Content="Start with Windows" Margin="0,4"/>
+                    <CheckBox x:Name="ChkTray" Content="Minimize to tray" Margin="0,4"/>
+                    <CheckBox x:Name="ChkLan" Content="Share on LAN" Margin="0,4"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,4">
+                        <TextBlock Text="Log level" Width="150"/>
+                        <ComboBox x:Name="CmbLogLevel" Width="180"/>
+                    </StackPanel>
+                </StackPanel>
+            </TabItem>
+            <TabItem x:Name="TabPorts" Header="Ports">
+                <StackPanel Margin="10">
+                    <StackPanel Orientation="Horizontal" Margin="0,4">
+                        <TextBlock Text="Mixed port" Width="150"/>
+                        <TextBox x:Name="TxtMixed" Width="140"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,4">
+                        <TextBlock Text="SOCKS port" Width="150"/>
+                        <TextBox x:Name="TxtSocks" Width="140"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,4">
+                        <TextBlock Text="HTTP port" Width="150"/>
+                        <TextBox x:Name="TxtHttp" Width="140"/>
+                    </StackPanel>
+                    <CheckBox x:Name="ChkSniff" Content="Sniffing" Margin="0,4"/>
+                    <CheckBox x:Name="ChkMux" Content="Mux (concurrency 8)" Margin="0,4"/>
+                </StackPanel>
+            </TabItem>
+            <TabItem x:Name="TabTun" Header="TUN">
+                <StackPanel Margin="10">
+                    <CheckBox x:Name="ChkTun2" Content="Enable TUN (needs Admin, sing-box/mihomo)" Margin="0,4"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,4">
+                        <TextBlock Text="Stack" Width="150"/>
+                        <ComboBox x:Name="CmbStack" Width="180"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,4">
+                        <TextBlock Text="MTU" Width="150"/>
+                        <TextBox x:Name="TxtMtu" Width="140"/>
+                    </StackPanel>
+                </StackPanel>
+            </TabItem>
+            <TabItem x:Name="TabDns" Header="DNS">
+                <StackPanel Margin="10">
+                    <StackPanel Orientation="Horizontal" Margin="0,4">
+                        <TextBlock Text="DNS servers" Width="150"/>
+                        <TextBox x:Name="TxtDns" Width="300"/>
+                    </StackPanel>
+                    <CheckBox x:Name="ChkHijack" Content="Hijack DNS" Margin="0,4"/>
+                    <CheckBox x:Name="ChkFake" Content="FakeDNS" Margin="0,4"/>
+                </StackPanel>
+            </TabItem>
+            <TabItem x:Name="TabCore" Header="Core">
+                <StackPanel Margin="10">
+                    <StackPanel Orientation="Horizontal" Margin="0,4">
+                        <TextBlock Text="Core type" Width="150"/>
+                        <ComboBox x:Name="CmbCore" Width="180"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,4">
+                        <TextBlock Text="Core path (empty = auto)" Width="150"/>
+                        <TextBox x:Name="TxtCorePath" Width="280"/>
+                        <Button x:Name="BtnBrowse" Content="..." Click="BtnBrowse_Click"/>
+                    </StackPanel>
+                    <Button x:Name="BtnDownload" Content="Download core" Click="BtnDownload_Click" HorizontalAlignment="Left" Margin="0,6"/>
+                    <TextBox x:Name="TxtDlLog" Height="150" IsReadOnly="True" AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto" FontFamily="Consolas"/>
+                </StackPanel>
+            </TabItem>
+            <TabItem x:Name="TabHot" Header="Hotkeys">
+                <StackPanel Margin="10">
+                    <StackPanel Orientation="Horizontal" Margin="0,4">
+                        <TextBlock Text="Show / Hide" Width="150"/>
+                        <TextBox Text="Ctrl + Shift + P" Width="200" IsReadOnly="True"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,4">
+                        <TextBlock Text="System proxy" Width="150"/>
+                        <TextBox Text="Ctrl + Shift + S" Width="200" IsReadOnly="True"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,4">
+                        <TextBlock Text="Toggle TUN" Width="150"/>
+                        <TextBox Text="Ctrl + Shift + T" Width="200" IsReadOnly="True"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,4">
+                        <TextBlock Text="Commands" Width="150"/>
+                        <TextBox Text="Ctrl + K" Width="200" IsReadOnly="True"/>
+                    </StackPanel>
+                    <TextBlock Text="Fixed bindings in v1." Foreground="{DynamicResource SubText}" Margin="0,8"/>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,12,0,0">
+            <Button x:Name="BtnOK" Content="OK" Width="90" IsDefault="True" Click="BtnOK_Click"/>
+            <Button x:Name="BtnCancel" Content="Cancel" Width="90" IsCancel="True" Margin="12,0,0,0"/>
+        </StackPanel>
+    </Grid>
+</Window>

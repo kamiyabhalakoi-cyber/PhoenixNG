@@ -1,0 +1,26 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Build backend
+        run: dotnet build src/PhoenixNG.Core/PhoenixNG.Core.csproj -c Release
+      - name: Run backend self tests
+        run: dotnet run --project src/PhoenixNG.Cli/PhoenixNG.Cli.csproj -c Release
+
+  wpf:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Build WPF app
+        run: dotnet build src/PhoenixNG/PhoenixNG.csproj -c Release

@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhoenixNG - Liquid Glass UI</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+ --blue:#007aff;--ink:#1d1d1f;--sub:#6e6e73;--acc:#0a5cc2;
+ --glass:rgba(255,255,255,.55);--stroke:rgba(255,255,255,.75);--line:rgba(60,60,67,.14);
+ --shadow:0 8px 32px rgba(31,38,135,.13);
+ --surface:rgba(255,255,255,.6);--ctl:rgba(255,255,255,.75);--inp:rgba(255,255,255,.92);
+ --dlg:rgba(255,255,255,.86);--thead:rgba(248,248,252,.9);--rowh:rgba(0,122,255,.07);--rowsel:rgba(0,122,255,.16);
+ --segon:#fff;--ctx:rgba(255,255,255,.94);--log:rgba(255,255,255,.35);--swoff:#d1d1d6;
+ --bg1:linear-gradient(135deg,#e8f1ff 0%,#f3e9ff 40%,#ffeef5 70%,#e6fff4 100%);
+}
+html[data-theme="dark"]{
+ --ink:#f2f2f5;--sub:#a1a1a8;--acc:#5ab0ff;
+ --glass:rgba(30,30,40,.55);--stroke:rgba(255,255,255,.14);--line:rgba(255,255,255,.12);
+ --shadow:0 8px 32px rgba(0,0,0,.45);
+ --surface:rgba(46,46,58,.55);--ctl:rgba(22,22,30,.6);--inp:rgba(14,14,22,.7);
+ --dlg:rgba(28,28,38,.9);--thead:rgba(14,14,22,.88);--rowh:rgba(10,132,255,.13);--rowsel:rgba(10,132,255,.28);
+ --segon:#3a3a46;--ctx:rgba(32,32,42,.95);--log:rgba(0,0,0,.3);--swoff:#48484e;
+ --bg1:linear-gradient(135deg,#0b1026 0%,#1c1030 45%,#0e2233 75%,#0b1f1a 100%);
+}
+html,body{height:100%}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);font-size:13px;overflow:hidden;transition:color .3s}
+html[dir="rtl"] body{font-family:Tahoma,"Segoe UI",Arial,sans-serif}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(128,128,140,.4);border-radius:8px;border:2px solid transparent;background-clip:content-box}
+.bg{position:fixed;inset:0;z-index:-1;background:var(--bg1);transition:background .4s}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.65;animation:drift 16s ease-in-out infinite alternate;transition:background .4s}
+.b1{width:480px;height:480px;background:#bcd7ff;top:-140px;inset-inline-start:-100px}
+.b2{width:420px;height:420px;background:#e3c8ff;bottom:-140px;inset-inline-end:-80px;animation-delay:-5s}
+.b3{width:340px;height:340px;background:#ffc9dd;top:30%;inset-inline-start:55%;animation-delay:-10s}
+.b4{width:300px;height:300px;background:#c2f5d8;bottom:5%;inset-inline-start:25%;animation-delay:-3s}
+html[data-theme="dark"] .blob{opacity:.5}
+html[data-theme="dark"] .b1{background:#14315c}html[data-theme="dark"] .b2{background:#3b1d5e}
+html[data-theme="dark"] .b3{background:#5e1e3a}html[data-theme="dark"] .b4{background:#0f3d2e}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(50px,-40px) scale(1.12)}}
+.app{height:100vh;display:flex;flex-direction:column;gap:8px;padding:10px;max-width:1500px;margin:0 auto}
+.glass{background:var(--glass);backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7);
+ border:1px solid var(--stroke);border-radius:18px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.25);transition:background .3s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.app>*{animation:rise .4s ease both}
+.app>*:nth-child(2){animation-delay:.05s}.app>*:nth-child(3){animation-delay:.1s}
+.app>*:nth-child(4){animation-delay:.15s}.app>*:nth-child(5){animation-delay:.2s}.app>*:nth-child(6){animation-delay:.25s}
+/* topbar */
+.topbar{display:flex;align-items:center;gap:12px;padding:8px 14px}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#0a84ff,#7d5cff 60%,#ff6482);
+ display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:19px;position:relative;overflow:hidden;
+ box-shadow:0 4px 14px rgba(10,132,255,.4),inset 0 1px 1px rgba(255,255,255,.6)}
+.logo::after{content:"";position:absolute;top:-60%;left:-30%;width:40%;height:220%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(20deg);animation:shine 3.5s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-40%}100%{left:130%}}
+.tt b{display:block;font-size:14px}.tt span{font-size:11px;color:var(--sub)}
+.verchip{font-size:10.5px;background:rgba(0,122,255,.12);color:var(--acc);border:1px solid rgba(0,122,255,.25);padding:3px 10px;border-radius:20px;white-space:nowrap}
+html[dir="rtl"] .topbar .sp{margin-right:auto}html[dir="ltr"] .topbar .sp{margin-left:auto}
+.seg{display:flex;background:rgba(120,120,128,.18);border-radius:11px;padding:3px;gap:2px}
+.seg button{border:none;background:transparent;padding:6px 14px;border-radius:8px;cursor:pointer;font-size:12px;color:var(--sub);font-family:inherit;position:relative;overflow:hidden}
+.seg button.on{background:var(--segon);color:var(--ink);font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.winbtns{display:flex;gap:6px}
+.winbtns button{width:32px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--ctl);cursor:pointer;color:var(--sub);position:relative;overflow:hidden}
+.winbtns button:hover{filter:brightness(1.1)}.winbtns button.c:hover{background:#ff5f57;color:#fff;border-color:#ff5f57}
+.tbtn{width:36px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--ctl);cursor:pointer;font-size:15px;color:var(--ink);position:relative;overflow:hidden}
+.tbtn:hover{filter:brightness(1.08)}
+/* menubar */
+.menubar{display:flex;gap:6px;padding:8px 10px;flex-wrap:wrap}
+.mi{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:12px;border:1px solid transparent;
+ background:transparent;cursor:pointer;font-size:12.5px;color:var(--ink);font-family:inherit;transition:all .15s;position:relative;overflow:hidden}
+.mi:hover{background:var(--ctl);border-color:var(--line);box-shadow:0 2px 8px rgba(0,0,0,.1);transform:translateY(-1px)}
+.mi:active{transform:scale(.97)}.mi .ic{font-size:15px}
+/* toolbar */
+.toolbar{display:flex;align-items:center;gap:8px;padding:9px 12px;flex-wrap:wrap}
+.btnp{background:linear-gradient(180deg,#2e9bff,#007aff);color:#fff;border:1px solid rgba(0,90,200,.4);border-radius:12px;
+ padding:8px 16px;font-size:12.5px;cursor:pointer;font-family:inherit;font-weight:600;position:relative;overflow:hidden;
+ box-shadow:0 4px 12px rgba(0,122,255,.35),inset 0 1px 0 rgba(255,255,255,.5);transition:all .15s}
+.btnp:hover{filter:brightness(1.07)}.btnp:active{transform:scale(.96)}
+.btng{background:var(--ctl);border:1px solid var(--line);border-radius:12px;padding:8px 13px;font-size:13px;
+ cursor:pointer;color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);transition:all .15s;font-family:inherit;position:relative;overflow:hidden}
+.btng:hover{filter:brightness(1.07)}.btng:active{transform:scale(.95)}
+select.gsel,.searchbox{background:var(--ctl);border:1px solid var(--line);border-radius:12px;padding:8px 10px;
+ font-size:12.5px;outline:none;color:var(--ink);font-family:inherit}
+select.gsel:focus,.searchbox:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,122,255,.18)}
+.searchbox{flex:1;min-width:150px;max-width:300px}
+.count{font-size:12px;color:var(--sub);white-space:nowrap}
+/* ripple + wave */
+.rip{position:absolute;border-radius:50%;transform:scale(0);pointer-events:none;background:rgba(255,255,255,.55);animation:rip .55s ease-out}
+.btng .rip,.mi .rip,.seg .rip,.tbtn .rip,.tab .rip{background:rgba(0,122,255,.3)}
+@keyframes rip{to{transform:scale(3);opacity:0}}
+@keyframes wv{0%,100%{transform:translateY(0)}30%{transform:translateY(-7px) rotate(-2deg)}60%{transform:translateY(3px)}}
+.toolbar.waving .btnp,.toolbar.waving .btng{animation:wv .55s ease}
+/* stats */
+.statspanel{display:none;gap:10px;padding:10px 12px;align-items:stretch}
+.statspanel.show{display:flex;animation:rise .3s ease}
+.scard{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 14px;min-width:120px}
+.scard .k{font-size:10.5px;color:var(--sub);font-weight:700}
+.scard .v{font-size:17px;font-weight:800;margin-top:2px}
+.scard .v small{font-size:11px;color:var(--sub);font-weight:600}
+.chartcard{flex:2.2;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 10px;min-width:200px;position:relative}
+.chartcard canvas{width:100%;height:64px;display:block}
+.chartleg{position:absolute;top:6px;inset-inline-end:12px;font-size:10.5px;color:var(--sub);display:flex;gap:10px}
+.dotb{color:#0a84ff}.dotg{color:#22c55e}
+/* grid */
+.gridcard{flex:1.3;overflow:auto;min-height:140px;padding:6px}
+table.grid{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:1150px}
+table.grid thead th{position:sticky;top:0;z-index:2;background:var(--thead);backdrop-filter:blur(10px);
+ color:var(--sub);font-weight:700;text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.grid thead th:first-child{border-radius:12px 0 0 12px}table.grid thead th:last-child{border-radius:0 12px 12px 0}
+table.grid tbody td{padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+table.grid tbody tr{cursor:pointer;transition:background .12s}
+table.grid tbody tr:hover{background:var(--rowh)}
+table.grid tbody tr.sel{background:var(--rowsel)!important}
+table.grid tbody tr.act .rm{font-weight:700;color:var(--acc)}
+table.grid tbody tr.act .rm::before{content:"● ";color:#22c55e}
+table.grid tbody tr.act td:first-child{border-inline-start:3px solid #22c55e}
+tbody.testing td:nth-child(8){animation:blink 1s ease infinite;color:var(--sub)}
+@keyframes blink{50%{opacity:.3}}
+.num{direction:ltr;unicode-bidi:embed}
+.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.t-vless{background:linear-gradient(180deg,#8b5cf6,#6d28d9)}.t-vmess{background:linear-gradient(180deg,#38bdf8,#0369a1)}
+.t-trojan{background:linear-gradient(180deg,#fbbf24,#b45309)}.t-ss{background:linear-gradient(180deg,#34d399,#047857)}
+.t-hy2{background:linear-gradient(180deg,#fb7185,#be123c)}.t-tuic{background:linear-gradient(180deg,#a3e635,#4d7c0f)}
+.t-wg{background:linear-gradient(180deg,#f472b6,#9d174d)}.t-sk{background:linear-gradient(180deg,#94a3b8,#475569)}
+.dg{color:#16a34a!important;font-weight:700}.dm{color:#d97706!important;font-weight:700}.db{color:#dc2626!important;font-weight:700}
+html[data-theme="dark"] .dg{color:#4ade80!important}html[data-theme="dark"] .dm{color:#fbbf24!important}html[data-theme="dark"] .db{color:#f87171!important}
+/* log */
+.logcard{flex:.7;display:flex;flex-direction:column;min-height:100px;overflow:hidden}
+.logbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logbar .searchbox{max-width:220px;padding:6px 10px}
+.logarea{flex:1;overflow:auto;padding:8px 14px;font-family:Consolas,Monaco,monospace;font-size:12px;background:var(--log)}
+.logarea .lt{color:#8e8e93}.logarea .ok{color:#16a34a}.logarea .wn{color:#d97706}.logarea .er{color:#dc2626}.logarea .inf{color:var(--acc)}
+.tgl{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink)}
+.sw{width:40px;height:23px;border-radius:20px;background:#34c759;border:none;cursor:pointer;position:relative;transition:background .15s;box-shadow:inset 0 1px 3px rgba(0,0,0,.2)}
+.sw::after{content:"";position:absolute;width:19px;height:19px;background:#fff;border-radius:50%;top:2px;transition:all .15s;box-shadow:0 2px 5px rgba(0,0,0,.25)}
+html[dir="ltr"] .sw::after{right:2px}html[dir="ltr"] .sw.off::after{right:19px}
+html[dir="rtl"] .sw::after{left:2px}html[dir="rtl"] .sw.off::after{left:19px}
+.sw.off{background:var(--swoff)}
+/* status */
+.statusbar{display:flex;align-items:center;gap:14px;padding:9px 14px;flex-wrap:wrap}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:12px;line-height:1.6}
+.stat b{color:var(--acc)}
+.fld{display:flex;flex-direction:column;gap:3px}.fld label{font-size:10.5px;color:var(--sub);font-weight:600}
+.fld select{min-width:170px}
+.msg{flex:1;min-width:200px;font-size:12.5px;font-weight:600}
+.msg.ok{color:#16a34a}.msg.err{color:#dc2626}
+html[data-theme="dark"] .msg.ok{color:#4ade80}html[data-theme="dark"] .msg.err{color:#f87171}
+/* FAB */
+.fab{position:fixed;bottom:96px;inset-inline-end:24px;width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.5);
+ background:linear-gradient(180deg,#2e9bff,#007aff);color:#fff;font-size:22px;cursor:pointer;z-index:150;
+ box-shadow:0 8px 24px rgba(0,122,255,.5),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .15s}
+.fab:hover{transform:scale(1.07)}.fab:active{transform:scale(.94)}
+.fab.on{background:linear-gradient(180deg,#4ade80,#16a34a);box-shadow:0 8px 24px rgba(34,197,94,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+.fab.pulse::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(0,122,255,.6);animation:ping 1.6s ease-out infinite}
+@keyframes ping{from{transform:scale(.85);opacity:1}to{transform:scale(1.25);opacity:0}}
+/* ctx */
+.ctx{position:fixed;background:var(--ctx);backdrop-filter:blur(24px);border:1px solid var(--stroke);
+ border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);min-width:300px;z-index:200;display:none;padding:6px;font-size:12.5px;color:var(--ink)}
+.ctx .ci{padding:8px 12px;cursor:pointer;border-radius:9px;display:flex;justify-content:space-between;gap:16px}
+.ctx .ci:hover{background:rgba(0,122,255,.15)}
+.ctx .sep{height:1px;background:var(--line);margin:5px 8px}
+/* dialogs */
+.ov{position:fixed;inset:0;background:rgba(50,50,70,.32);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:300;padding:16px}
+.ov.show{display:flex}
+.dlg{background:var(--dlg);backdrop-filter:blur(30px) saturate(1.6);border:1px solid var(--stroke);border-radius:22px;
+ box-shadow:0 24px 70px rgba(0,0,0,.35);width:660px;max-width:96vw;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;color:var(--ink);animation:pop .22s ease}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(8px)}to{opacity:1;transform:none}}
+.dlg.wide{width:780px}
+.dt{padding:14px 18px;font-size:14px;font-weight:800;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.dt button{width:30px;height:30px;border-radius:50%;border:none;background:rgba(120,120,128,.22);cursor:pointer;font-size:14px;color:var(--ink)}
+.dt button:hover{background:#ff5f57;color:#fff}
+.db{padding:16px 18px;overflow:auto}
+.df{display:flex;justify-content:center;gap:12px;padding:14px;border-top:1px solid var(--line)}
+.frm{display:grid;grid-template-columns:150px 1fr;gap:9px 12px;align-items:center;font-size:12.5px}
+.frm input,.frm select,.frm textarea{padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-size:12.5px;font-family:inherit;background:var(--inp);width:100%;outline:none;color:var(--ink)}
+.frm input:focus,.frm select:focus,.frm textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,122,255,.15)}
+.frm .hint{font-size:11px;color:var(--sub)}
+.r2{display:flex;gap:8px;align-items:center}.r2 input,.r2 select{flex:1}
+.frow{display:contents}.frow.hide{display:none}
+.sect{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}
+.sect .st{font-weight:800;font-size:12.5px;color:var(--acc);margin-bottom:8px}
+.link{color:var(--acc);cursor:pointer;font-size:12.5px;font-weight:600}
+.tabs{display:flex;gap:4px;margin-bottom:14px;flex-wrap:wrap;background:rgba(120,120,128,.14);padding:4px;border-radius:14px}
+.tab{flex:1;white-space:nowrap;padding:8px 10px;background:transparent;border:none;cursor:pointer;font-size:12px;border-radius:10px;color:var(--sub);font-family:inherit;font-weight:600;position:relative;overflow:hidden}
+.tab.on{background:var(--segon);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.14)}
+.pane{display:none}.pane.on{display:block;animation:rise .25s ease}
+.subitem{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.subitem .dot{width:11px;height:11px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e;flex-shrink:0}
+.subitem .dot.off{background:#8e8e93;box-shadow:none}
+.subitem .meta{flex:1;min-width:0}.subitem .meta b{display:block;font-size:12.5px}.subitem .meta span{font-size:11px;color:var(--sub);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rule{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:7px;font-size:12.5px}
+.rule .ac{margin-inline-start:auto;font-weight:700;font-size:11.5px;padding:3px 12px;border-radius:20px}
+.ac.proxy{background:rgba(0,122,255,.15);color:var(--acc)}.ac.direct{background:rgba(34,197,94,.15);color:#16a34a}.ac.block{background:rgba(220,38,38,.13);color:#dc2626}
+html[data-theme="dark"] .ac.direct{color:#4ade80}html[data-theme="dark"] .ac.block{color:#f87171}
+.qrwrap{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+#qrCanvas{border-radius:14px;border:1px solid var(--line);background:#fff}
+.shareurl{flex:1;min-width:220px;word-break:break-all;background:rgba(120,120,128,.14);border-radius:12px;padding:10px;font-family:monospace;font-size:11.5px;max-height:150px;overflow:auto;direction:ltr;text-align:left}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:12.5px;margin-top:10px}
+.feat div{background:rgba(0,122,255,.08);border-radius:10px;padding:7px 12px}
+/* palette */
+.pal{width:560px;max-width:94vw}
+.pal input{width:100%;padding:13px 16px;font-size:14px;border:none;border-bottom:1px solid var(--line);outline:none;background:transparent;color:var(--ink);font-family:inherit;border-radius:22px 22px 0 0}
+.plist{max-height:340px;overflow:auto;padding:8px}
+.pitem{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;cursor:pointer;font-size:13px}
+.pitem .pi{width:32px;height:32px;border-radius:10px;background:rgba(0,122,255,.13);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.pitem small{color:var(--sub);margin-inline-start:auto}
+.pitem.sel,.pitem:hover{background:rgba(0,122,255,.14)}
+.phint{padding:9px 16px;border-top:1px solid var(--line);font-size:11px;color:var(--sub)}
+.toast{position:fixed;bottom:80px;inset-inline-end:22px;background:rgba(29,29,31,.93);color:#fff;padding:11px 20px;border-radius:14px;
+ font-size:13px;display:none;z-index:500;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:pop .2s ease}
+html[data-theme="dark"] .toast{background:rgba(240,240,245,.94);color:#1d1d1f}
+@media(max-width:900px){.frm{grid-template-columns:1fr}.app{padding:6px}.fld select{min-width:140px}.statspanel{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
+<div class="app">
+ <header class="glass topbar">
+  <div class="logo">P</div>
+  <div class="tt"><b>PhoenixNG</b><span data-i18n="appSub">رابط لیکویید گلس · پروتوتایپ بدون بک‌اند</span></div>
+  <span class="verchip num">V1.0.0 · X64</span>
+  <span class="verchip" data-i18n="notAdmin">بدون دسترسی ادمین</span>
+  <span class="sp"></span>
+  <button class="tbtn" id="themeBtn" onclick="toggleTheme()" title="Theme">☾</button>
+  <button class="tbtn" onclick="openPal()" title="Command palette (Ctrl+K)">⌘</button>
+  <div class="seg"><button id="btnEN" onclick="setLang('en')">EN</button><button id="btnFA" class="on" onclick="setLang('fa')">فارسی</button></div>
+  <div class="winbtns"><button>–</button><button>▢</button><button class="c">✕</button></div>
+ </header>
+ <nav class="glass menubar">
+  <button class="mi" onclick="toast(t('tip_config'))"><span class="ic">☰</span><span data-i18n="m_config">پیکربندی</span></button>
+  <button class="mi" onclick="openDlg('subDlg')"><span class="ic">📦</span><span data-i18n="m_sub">گروه اشتراک</span></button>
+  <button class="mi" onclick="openDlg('routeDlg')"><span class="ic">⑂</span><span data-i18n="m_route">مسیریابی</span></button>
+  <button class="mi" onclick="openDlg('setDlg')"><span class="ic">⚙</span><span data-i18n="m_set">تنظیمات</span></button>
+  <button class="mi" onclick="openDlg('aboutDlg')"><span class="ic">ⓘ</span><span data-i18n="m_help">راهنما</span></button>
+  <button class="mi" onclick="reloadList()"><span class="ic">⟳</span><span data-i18n="m_reload">بازخوانی</span></button>
+ </nav>
+ <div class="glass toolbar" id="toolbar">
+  <select class="gsel" id="groupSel" onchange="render()"><option data-i18n="g_all">همه گروه‌ها</option><option>Free Nodes</option><option>Personal</option></select>
+  <button class="btng" onclick="openDlg('srvDlg')" title="Edit">✎</button>
+  <button class="btnp" onclick="openDlg('srvDlg')">＋ <span data-i18n="add">افزودن</span></button>
+  <input class="searchbox" id="filterBox" data-i18n-ph="filter_ph" placeholder="فیلتر، Enter بزن" onkeyup="if(event.key==='Enter')render()">
+  <button class="btng" onclick="testDelay()" title="Ping">⇹ <span data-i18n="t_delay">پینگ</span></button>
+  <button class="btng" onclick="testSpeed()" title="Speed">⚡ <span data-i18n="t_speed">سرعت</span></button>
+  <button class="btng" onclick="autoBest()" title="Auto">★ <span data-i18n="t_best">بهترین</span></button>
+  <button class="btng" onclick="toggleStats()" title="Stats">▦ <span data-i18n="stats">آمار</span></button>
+  <span class="count" id="countLbl"></span>
+ </div>
+ <div class="glass statspanel show" id="statsPanel">
+  <div class="scard"><div class="k" data-i18n="uptime">مدت اتصال</div><div class="v num" id="stUptime">--:--:--</div></div>
+  <div class="scard"><div class="k"><span data-i18n="downL">دانلود</span> · <span data-i18n="session">نشست</span></div><div class="v num" id="stDown">0 B</div></div>
+  <div class="scard"><div class="k"><span data-i18n="upL">آپلود</span> · <span data-i18n="session">نشست</span></div><div class="v num" id="stUp">0 B</div></div>
+  <div class="scard"><div class="k" data-i18n="today">امروز</div><div class="v num" id="stToday">0 B</div></div>
+  <div class="chartcard"><div class="chartleg"><span><span class="dotb">●</span> ↓</span><span><span class="dotg">●</span> ↑</span></div><canvas id="tchart" height="64"></canvas></div>
+ </div>
+ <main class="glass gridcard" id="gridCard"><table class="grid"><thead><tr>
+  <th data-i18n="c_type">نوع</th><th data-i18n="c_rm">نام</th><th data-i18n="c_addr">آدرس</th><th data-i18n="c_port">پورت</th>
+  <th data-i18n="c_trans">انتقال</th><th data-i18n="c_tls">TLS</th><th data-i18n="c_sub">اشتراک</th><th data-i18n="c_delay">تأخیر</th>
+  <th data-i18n="c_speed">سرعت</th><th data-i18n="c_up">آپلود</th><th data-i18n="c_down">دانلود</th><th data-i18n="c_tup">مجموع ↑</th><th data-i18n="c_tdown">مجموع ↓</th>
+ </tr></thead><tbody id="srvBody"></tbody></table></main>
+ <section class="glass logcard">
+  <div class="logbar">
+   <input class="searchbox" data-i18n-ph="log_ph" placeholder="فیلتر لاگ (regex)" onkeyup="filterLog(this.value)">
+   <select class="gsel" style="padding:6px 10px"><option>warning</option><option>info</option><option>debug</option><option>error</option></select>
+   <button class="btng" style="padding:6px 12px" onclick="clearLog()">🗑</button>
+   <div class="tgl"><span data-i18n="auto_ref">بروزرسانی خودکار</span><button class="sw" id="swRef" onclick="this.classList.toggle('off')"></button></div>
+   <div class="tgl"><span data-i18n="auto_sc">اسکرول خودکار</span><button class="sw" id="swSc" onclick="this.classList.toggle('off')"></button></div>
+  </div>
+  <div class="logarea" id="logArea"></div>
+ </section>
+ <footer class="glass statusbar">
+  <div class="stat num">Local:[<b>mixed:10808</b>]<br>LAN:<b id="lanLbl">none</b></div>
+  <div class="fld"><label data-i18n="enable_tun">فعال‌سازی TUN</label><button class="sw off" id="swTun" onclick="toggleTun(this)"></button></div>
+  <div class="fld"><label data-i18n="sys_proxy">پروکسی سیستم</label><select class="gsel" id="sysProxy" onchange="addLog(t('log_proxy')+this.value,'inf');toast(this.value)">
+   <option data-i18n="px_clear">پاک کردن پروکسی سیستم</option><option data-i18n="px_auto">تنظیم خودکار پروکسی</option>
+   <option data-i18n="px_pac">حالت PAC</option><option data-i18n="px_none">عدم تغییر</option></select></div>
+  <div class="fld"><label data-i18n="routing">مسیریابی</label><select class="gsel" id="routing" onchange="addLog(t('log_route')+this.value,'inf');toast(this.value)">
+   <option data-i18n="rt_global">سراسری (Global)</option><option data-i18n="rt_white">عبور از لیست سفید</option>
+   <option data-i18n="rt_black">لیست سیاه</option><option data-i18n="rt_custom">قوانین سفارشی</option></select></div>
+  <div class="msg err" id="statusMsg"></div>
+ </footer>
+</div>
+<button class="fab pulse" id="fab" onclick="fabAction()" title="Quick connect">⏻</button>
+<div class="ctx" id="ctx"></div>
+
+<div class="ov" id="srvDlg"><div class="dlg"><div class="dt"><span id="srvTitle"></span><button onclick="closeDlg('srvDlg')">✕</button></div>
+ <div class="db">
+  <div class="link" style="margin-bottom:12px" onclick="toast(t('tip_import'))" data-i18n="import_file">وارد کردن از فایل کانفیگ</div>
+  <div class="frm">
+   <label data-i18n="f_proto">پروتکل</label><div class="r2"><select id="protoSel" onchange="protoChanged()">
+    <option>VLESS</option><option>VMess</option><option>Trojan</option><option>Shadowsocks</option><option>Hysteria2</option><option>TUIC</option><option>WireGuard</option><option>Socks</option><option>HTTP</option></select></div>
+   <div class="frow" id="r_addr"><label data-i18n="f_addr">آدرس</label><input data-i18n-ph="f_addr_ph" placeholder="example.com"></div>
+   <div class="frow" id="r_port"><label data-i18n="f_port">پورت</label><div class="r2"><input value="443" class="num" style="max-width:140px"></div></div>
+   <div class="frow" id="r_alias"><label data-i18n="f_alias">نام نمایشی</label><input data-i18n-ph="f_alias_ph" placeholder="سرور من"></div>
+   <div class="frow" id="r_id"><label data-i18n="f_id">UUID</label><div class="r2"><input id="f_uuid" class="num"><button class="btng" onclick="genUUID()" data-i18n="f_gen">ساخت</button></div></div>
+   <div class="frow" id="r_user"><label data-i18n="f_user">نام کاربری</label><input></div>
+   <div class="frow" id="r_pass"><label data-i18n="f_pass">رمز / کلید</label><input type="password"></div>
+   <div class="frow" id="r_enc"><label data-i18n="f_enc">رمزنگاری</label><div class="r2"><select style="max-width:220px"><option>auto</option><option>aes-128-gcm</option><option>chacha20-poly1305</option><option>none</option></select></div></div>
+   <div class="frow" id="r_method"><label data-i18n="f_method">متد SS</label><div class="r2"><select style="max-width:220px"><option>aes-256-gcm</option><option>aes-128-gcm</option><option>chacha20-ietf-poly1305</option><option>2022-blake3-aes-128-gcm</option></select></div></div>
+   <div class="frow" id="r_flow"><label>Flow / Vision</label><div class="r2"><select style="max-width:220px"><option>none</option><option>xtls-rprx-vision</option></select></div></div>
+   <div class="frow" id="r_trans"><label data-i18n="f_trans">شبکه انتقال</label><div class="r2"><select style="max-width:220px"><option>tcp</option><option>ws</option><option>grpc</option><option>h2</option><option>quic</option><option>kcp</option></select></div></div>
+   <div class="frow" id="r_host"><label data-i18n="f_host">هاست / SNI</label><input placeholder="example.com"></div>
+   <div class="frow" id="r_path"><label data-i18n="f_path">مسیر / ServiceName</label><input placeholder="/path"></div>
+   <div class="frow" id="r_tls"><label data-i18n="f_tls">امنیت</label><div class="r2"><select style="max-width:220px"><option>tls</option><option>reality</option><option>none</option></select></div></div>
+   <div class="frow" id="r_obfs"><label data-i18n="f_obfs">Obfs / SNI</label><input placeholder="salam.example.com"></div>
+   <div class="frow" id="r_priv"><label data-i18n="f_priv">کلید خصوصی</label><input class="num"></div>
+   <div class="frow" id="r_pub"><label data-i18n="f_pub">کلید عمومی</label><input class="num"></div>
+  </div>
+  <div class="sect"><div class="st" data-i18n="adv_t">پیشرفته (اختیاری)</div>
+   <div class="frm"><label>ALPN</label><input placeholder="h2, http/1.1" class="num"><label>Fingerprint</label><div class="r2"><select style="max-width:220px"><option>chrome</option><option>firefox</option><option>safari</option><option>random</option></select></div></div>
+  </div>
+ </div>
+ <div class="df"><button class="btnp" onclick="saveServer()" data-i18n="ok">تأیید</button><button class="btng" onclick="closeDlg('srvDlg')" data-i18n="cancel">انصراف</button></div>
+</div></div>
+
+<div class="ov" id="subDlg"><div class="dlg"><div class="dt"><span data-i18n="sub_t">مدیریت گروه‌های اشتراک</span><button onclick="closeDlg('subDlg')">✕</button></div>
+ <div class="db"><div id="subList"></div>
+  <div class="frm" style="margin-top:6px"><label data-i18n="sub_new">اشتراک جدید</label>
+   <div class="r2"><input id="newSub" placeholder="https://" class="num"><button class="btnp" onclick="addSub()" data-i18n="add">افزودن</button></div></div>
+  <div style="margin-top:8px;color:var(--sub);font-size:12px" data-i18n="sub_tip">بعد از افزودن، «بروزرسانی همه» را بزن.</div>
+ </div>
+ <div class="df"><button class="btnp" onclick="addLog(t('log_sub'),'inf');toast(t('sub_updating'));closeDlg('subDlg')" data-i18n="sub_upall">بروزرسانی همه</button>
+ <button class="btng" onclick="closeDlg('subDlg')" data-i18n="close">بستن</button></div>
+</div></div>
+
+<div class="ov" id="routeDlg"><div class="dlg"><div class="dt"><span data-i18n="rt_t">قوانین مسیریابی</span><button onclick="closeDlg('routeDlg')">✕</button></div>
+ <div class="db">
+  <div class="frm" style="margin-bottom:12px"><label data-i18n="rt_mode">حالت فعال</label>
+   <div class="r2"><select><option>Global</option><option>Whitelist</option><option>Blacklist</option><option>Custom</option></select></div></div>
+  <div id="ruleList"></div>
+  <div class="sect"><div class="st" data-i18n="rt_addt">افزودن قانون سفارشی</div>
+   <div class="frm"><label data-i18n="rt_type">نوع</label><div class="r2"><select id="nrType"><option>domain</option><option>ip</option><option>port</option><option>protocol</option></select>
+    <select id="nrAct" style="max-width:130px"><option value="proxy">proxy</option><option value="direct">direct</option><option value="block">block</option></select></div>
+    <label data-i18n="rt_val">مقدار</label><div class="r2"><input id="nrVal" placeholder="google.com / 8.8.8.8" class="num"><button class="btnp" onclick="addRule()" data-i18n="add">افزودن</button></div></div>
+  </div>
+ </div>
+ <div class="df"><button class="btnp" onclick="toast(t('saved'));closeDlg('routeDlg')" data-i18n="ok">تأیید</button><button class="btng" onclick="closeDlg('routeDlg')" data-i18n="cancel">انصراف</button></div>
+</div></div>
+
+<div class="ov" id="setDlg"><div class="dlg wide"><div class="dt"><span data-i18n="set_t">تنظیمات</span><button onclick="closeDlg('setDlg')">✕</button></div>
+ <div class="db">
+  <div class="tabs">
+   <button class="tab on" onclick="swTab(this,'pGen')" data-i18n="tab_gen">عمومی</button>
+   <button class="tab" onclick="swTab(this,'pPorts')" data-i18n="tab_ports">پورت‌ها</button>
+   <button class="tab" onclick="swTab(this,'pTun')" data-i18n="tab_tun">TUN</button>
+   <button class="tab" onclick="swTab(this,'pDns')" data-i18n="tab_dns">DNS</button>
+   <button class="tab" onclick="swTab(this,'pCore')" data-i18n="tab_core">هسته</button>
+   <button class="tab" onclick="swTab(this,'pHot')" data-i18n="tab_hot">کلیدها</button>
+  </div>
+  <div class="pane on" id="pGen"><div class="frm">
+   <label data-i18n="s_lang">زبان</label><div class="r2"><div class="seg"><button id="sEN" onclick="setLang('en')">EN</button><button id="sFA" onclick="setLang('fa')">فارسی</button></div></div>
+   <label data-i18n="theme">تم</label><div class="r2"><div class="seg"><button id="sLight" onclick="setTheme('light')">☀</button><button id="sDark" onclick="setTheme('dark')">☾</button></div></div>
+   <label data-i18n="s_auto">شروع با ویندوز</label><div class="r2"><button class="sw off" onclick="this.classList.toggle('off')"></button></div>
+   <label data-i18n="s_tray">کمینه به سینی</label><div class="r2"><button class="sw" onclick="this.classList.toggle('off')"></button></div>
+   <label data-i18n="s_lan">اشتراک در LAN</label><div class="r2"><button class="sw off" onclick="this.classList.toggle('off');document.getElementById('lanLbl').textContent=this.classList.contains('off')?'none':'0.0.0.0'"></button></div>
+   <label data-i18n="s_log">سطح لاگ</label><div class="r2"><select style="max-width:200px"><option>warning</option><option>info</option><option>debug</option><option>error</option></select></div>
+  </div></div>
+  <div class="pane" id="pPorts"><div class="frm">
+   <label data-i18n="s_mixed">پورت Mixed</label><div class="r2"><input value="10808" class="num" style="max-width:140px"><span class="hint" data-i18n="s_restart">بعد از تغییر، سرویس را ری‌استارت کن</span></div>
+   <label data-i18n="s_socks">پورت SOCKS</label><div class="r2"><input value="10808" class="num" style="max-width:140px"></div>
+   <label data-i18n="s_http">پورت HTTP</label><div class="r2"><input value="10809" class="num" style="max-width:140px"></div>
+   <label>Sniffing</label><div class="r2"><button class="sw" onclick="this.classList.toggle('off')"></button></div>
+   <label>Mux</label><div class="r2"><button class="sw off" onclick="this.classList.toggle('off')"></button><span class="hint">concurrency=8</span></div>
+  </div></div>
+  <div class="pane" id="pTun"><div class="frm">
+   <label data-i18n="enable_tun">فعال‌سازی TUN</label><div class="r2"><button class="sw off" onclick="this.classList.toggle('off')"></button><span class="hint" data-i18n="s_admin">نیاز به اجرای ادمین</span></div>
+   <label data-i18n="s_stack">Stack</label><div class="r2"><select style="max-width:200px"><option>system</option><option>gvisor</option><option>mixed</option></select></div>
+   <label>MTU</label><div class="r2"><input value="9000" class="num" style="max-width:140px"></div>
+   <label data-i18n="s_strict">Strict Route</label><div class="r2"><button class="sw" onclick="this.classList.toggle('off')"></button></div>
+  </div></div>
+  <div class="pane" id="pDns"><div class="frm">
+   <label data-i18n="s_dns">سرور DNS</label><div class="r2"><input value="8.8.8.8, 1.1.1.1" class="num"></div>
+   <label data-i18n="s_hijack">Hijack DNS</label><div class="r2"><button class="sw" onclick="this.classList.toggle('off')"></button></div>
+   <label>FakeDNS</label><div class="r2"><button class="sw off" onclick="this.classList.toggle('off')"></button></div>
+  </div></div>
+  <div class="pane" id="pCore"><div class="frm">
+   <label data-i18n="s_core">نوع هسته</label><div class="r2"><select style="max-width:220px"><option>Xray</option><option>sing-box</option><option>mihomo</option></select></div>
+   <label data-i18n="s_path">مسیر هسته</label><div class="r2"><input value=".\bin\xray.exe" class="num"><button class="btng">...</button></div>
+   <label data-i18n="s_geo">فایل‌های Geo</label><div class="r2"><input value="geoip.dat, geosite.dat" class="num"><button class="btng" onclick="toast(t('geo_up'))" data-i18n="s_update">بروزرسانی</button></div>
+  </div></div>
+  <div class="pane" id="pHot"><div class="frm">
+   <label data-i18n="s_hshow">نمایش/مخفی</label><div class="r2"><input value="Ctrl + Shift + P" class="num" style="max-width:220px"></div>
+   <label data-i18n="s_hproxy">پروکسی سیستم</label><div class="r2"><input value="Ctrl + Shift + S" class="num" style="max-width:220px"></div>
+   <label data-i18n="s_htun">تاگل TUN</label><div class="r2"><input value="Ctrl + Shift + T" class="num" style="max-width:220px"></div>
+   <label>Palette</label><div class="r2"><input value="Ctrl + K" class="num" style="max-width:220px"></div>
+  </div></div>
+ </div>
+ <div class="df"><button class="btnp" onclick="toast(t('saved'));closeDlg('setDlg')" data-i18n="ok">تأیید</button><button class="btng" onclick="closeDlg('setDlg')" data-i18n="cancel">انصراف</button></div>
+</div></div>
+
+<div class="ov" id="shareDlg"><div class="dlg"><div class="dt"><span data-i18n="sh_t">اشتراک‌گذاری سرور</span><button onclick="closeDlg('shareDlg')">✕</button></div>
+ <div class="db"><div class="qrwrap"><canvas id="qrCanvas" width="210" height="210"></canvas>
+  <div style="flex:1;min-width:220px"><div class="shareurl" id="shareUrl"></div>
+  <div style="display:flex;gap:8px;margin-top:10px"><button class="btnp" onclick="copyShare()" data-i18n="sh_copy">کپی لینک</button>
+  <button class="btng" onclick="toast(t('sh_saved'))" data-i18n="sh_img">ذخیره QR</button></div>
+  <div class="hint" style="margin-top:8px;color:var(--sub);font-size:12px" data-i18n="sh_tip">با گوشی اسکن کن یا لینک را بفرست.</div></div></div>
+ </div>
+</div></div>
+
+<div class="ov" id="aboutDlg"><div class="dlg"><div class="dt"><span>PhoenixNG · V1.0.0</span><button onclick="closeDlg('aboutDlg')">✕</button></div>
+ <div class="db"><div style="display:flex;gap:12px;align-items:center"><div class="logo" style="width:52px;height:52px;font-size:26px">P</div>
+  <div><b style="font-size:16px">PhoenixNG</b><div style="color:var(--sub);font-size:12px" data-i18n="ab_sub">کلاینت پروکسی اوپن‌سورس ویندوز · MIT</div></div></div>
+  <div class="feat">
+   <div>✓ VLESS / VMess / Trojan</div><div>✓ Shadowsocks / HY2 / TUIC</div>
+   <div>✓ WireGuard / Socks / HTTP</div><div>✓ Subscription + QR share</div>
+   <div>✓ TUN + System proxy + PAC</div><div>✓ Routing rules + DNS</div>
+   <div>✓ Xray / sing-box / mihomo</div><div>✓ FA / EN · ☀ ☾ · ⌘K</div>
+  </div></div>
+ <div class="df"><button class="btnp" onclick="closeDlg('aboutDlg')" data-i18n="close">بستن</button></div>
+</div></div>
+
+<div class="ov" id="palDlg"><div class="dlg pal"><input id="palInput" data-i18n-ph="pal_ph" placeholder="دستور یا سرور..." oninput="renderPal()" onkeydown="palKey(event)">
+ <div class="plist" id="palList"></div><div class="phint" data-i18n="pal_hint">↑↓ حرکت · Enter اجرا · Esc بستن</div></div></div>
+
+<div class="toast" id="toast"></div>
+<script>
+var I18N={
+en:{appSub:"Liquid Glass UI · Prototype, no backend",notAdmin:"Not run as Admin",m_config:"Configuration",m_sub:"Subscription Group",m_route:"Routing",m_set:"Settings",m_help:"Help",m_reload:"Reload",
+g_all:"All groups",add:"Add",filter_ph:"Filter, press Enter",t_delay:"Ping",t_speed:"Speed",t_best:"Best",stats:"Stats",srv:"servers",
+c_type:"Type",c_rm:"Remarks",c_addr:"Address",c_port:"Port",c_trans:"Transport",c_tls:"TLS",c_sub:"Sub",c_delay:"Delay",c_speed:"Speed",c_up:"Up",c_down:"Down",c_tup:"Total ↑",c_tdown:"Total ↓",
+log_ph:"Filter log (regex)",auto_ref:"Auto refresh",auto_sc:"Auto scroll",enable_tun:"Enable TUN",sys_proxy:"System proxy",routing:"Routing",
+px_clear:"Clear system proxy",px_auto:"Auto configure proxy",px_pac:"PAC mode",px_none:"Do not change",
+rt_global:"Global",rt_white:"Whitelist bypass",rt_black:"Blacklist",rt_custom:"Custom rules",
+st_invalid:"No active server — double-click one to activate",theme:"Theme",uptime:"Uptime",session:"Session",today:"Today",upL:"Up",downL:"Down",
+connect:"Quick connect",disconnect:"Disconnect",conn_to:"Connected: ",disced:"Disconnected",pal_ph:"Type a command or server...",pal_hint:"↑↓ navigate · Enter run · Esc close",
+f_proto:"Protocol",f_addr:"Address",f_addr_ph:"example.com",f_port:"Port",f_alias:"Alias",f_alias_ph:"My server",f_id:"UUID",f_gen:"Generate",f_user:"Username",f_pass:"Password / Key",f_enc:"Encryption",f_method:"SS method",f_trans:"Transport",f_host:"Host / SNI",f_path:"Path / Service",f_tls:"Security",f_obfs:"Obfs / SNI",f_priv:"Private key",f_pub:"Public key",
+adv_t:"Advanced (optional)",ok:"Confirm",cancel:"Cancel",close:"Close",saved:"Saved (prototype)",import_file:"Import from config file",tip_import:"Import file dialog (prototype)",
+sub_t:"Subscription groups",sub_new:"New sub",sub_tip:"After adding, press Update All to fetch nodes.",sub_upall:"Update all",sub_updating:"Updating all subscriptions...",sub_update:"Update",sub_edit:"Edit",
+rt_t:"Routing rules",rt_mode:"Active mode",rt_addt:"Add custom rule",rt_type:"Type",rt_val:"Value",
+set_t:"Settings",tab_gen:"General",tab_ports:"Ports",tab_tun:"TUN",tab_dns:"DNS",tab_core:"Core",tab_hot:"Hotkeys",
+s_lang:"Language",s_auto:"Start with Windows",s_tray:"Minimize to tray",s_lan:"Share on LAN",s_log:"Log level",s_mixed:"Mixed port",s_socks:"SOCKS port",s_http:"HTTP port",s_restart:"restart service after change",s_admin:"needs Admin",s_stack:"Stack",s_strict:"Strict Route",s_dns:"DNS servers",s_hijack:"Hijack DNS",s_core:"Core type",s_path:"Core path",s_geo:"Geo files",s_update:"Update",geo_up:"Geo files updated (prototype)",s_hshow:"Show/Hide",s_hproxy:"System proxy",s_htun:"Toggle TUN",
+sh_t:"Share server",sh_copy:"Copy link",sh_img:"Save QR",sh_tip:"Scan with your phone or send the link.",sh_saved:"QR saved (prototype)",sh_copied:"Link copied",
+ab_sub:"Open-source Windows proxy client · MIT",
+log_start:"PhoenixNG V1.0.0 started (UI prototype, no core)",log_tip:"Tip: double-click to activate, Ctrl+K for commands",log_delay:"Testing delay...",log_delay_ok:"Delay test done",log_speed:"Testing speed...",log_speed_ok:"Speed test done",log_active:"Active server: ",log_removed:"Removed: ",log_added:"Server added: ",log_sub:"Updating subscriptions...",log_proxy:"System proxy: ",log_route:"Routing: ",log_reload:"List reloaded",log_lang:"Language: English",log_theme:"Theme: ",
+tip_config:"Right-click the list for the full menu, or + to add",
+cx_add:"Add server",cx_import:"Import bulk URL from clipboard",cx_sub:"Import subscription from clipboard",cx_qr:"Scan QR code on screen",cx_rm:"Remove selected",cx_copy:"Copy share URL",cx_active:"Set as active server",cx_up:"Move up",cx_down:"Move down",cx_all:"Select all",cx_ping:"Test delay",cx_spd:"Test speed",cx_qrshow:"Show QR / Share",cx_exp:"Export client config",cx_first:"Select a server first"},
+fa:{appSub:"رابط لیکویید گلس · پروتوتایپ بدون بک‌اند",notAdmin:"بدون دسترسی ادمین",m_config:"پیکربندی",m_sub:"گروه اشتراک",m_route:"مسیریابی",m_set:"تنظیمات",m_help:"راهنما",m_reload:"بازخوانی",
+g_all:"همه گروه‌ها",add:"افزودن",filter_ph:"فیلتر، Enter بزن",t_delay:"پینگ",t_speed:"سرعت",t_best:"بهترین",stats:"آمار",srv:"سرور",
+c_type:"نوع",c_rm:"نام",c_addr:"آدرس",c_port:"پورت",c_trans:"انتقال",c_tls:"TLS",c_sub:"اشتراک",c_delay:"تأخیر",c_speed:"سرعت",c_up:"آپلود",c_down:"دانلود",c_tup:"مجموع ↑",c_tdown:"مجموع ↓",
+log_ph:"فیلتر لاگ (regex)",auto_ref:"بروزرسانی خودکار",auto_sc:"اسکرول خودکار",enable_tun:"فعال‌سازی TUN",sys_proxy:"پروکسی سیستم",routing:"مسیریابی",
+px_clear:"پاک کردن پروکسی سیستم",px_auto:"تنظیم خودکار پروکسی",px_pac:"حالت PAC",px_none:"عدم تغییر",
+rt_global:"سراسری (Global)",rt_white:"عبور از لیست سفید",rt_black:"لیست سیاه",rt_custom:"قوانین سفارشی",
+st_invalid:"سرور فعالی نیست — دابل‌کلیک کن تا فعال شود",theme:"تم",uptime:"مدت اتصال",session:"نشست",today:"امروز",upL:"آپلود",downL:"دانلود",
+connect:"اتصال سریع",disconnect:"قطع اتصال",conn_to:"متصل شد: ",disced:"قطع شد",pal_ph:"دستور یا سرور را بنویس...",pal_hint:"↑↓ حرکت · Enter اجرا · Esc بستن",
+f_proto:"پروتکل",f_addr:"آدرس",f_addr_ph:"example.com",f_port:"پورت",f_alias:"نام نمایشی",f_alias_ph:"سرور من",f_id:"UUID",f_gen:"ساخت",f_user:"نام کاربری",f_pass:"رمز / کلید",f_enc:"رمزنگاری",f_method:"متد SS",f_trans:"شبکه انتقال",f_host:"هاست / SNI",f_path:"مسیر / سرویس",f_tls:"امنیت",f_obfs:"Obfs / SNI",f_priv:"کلید خصوصی",f_pub:"کلید عمومی",
+adv_t:"پیشرفته (اختیاری)",ok:"تأیید",cancel:"انصراف",close:"بستن",saved:"ذخیره شد (پروتوتایپ)",import_file:"وارد کردن از فایل کانفیگ",tip_import:"دیالوگ انتخاب فایل (پروتوتایپ)",
+sub_t:"مدیریت گروه‌های اشتراک",sub_new:"اشتراک جدید",sub_tip:"بعد از افزودن، «بروزرسانی همه» را بزن تا نودها وارد لیست شوند.",sub_upall:"بروزرسانی همه",sub_updating:"در حال بروزرسانی اشتراک‌ها...",sub_update:"بروزرسانی",sub_edit:"ویرایش",
+rt_t:"قوانین مسیریابی",rt_mode:"حالت فعال",rt_addt:"افزودن قانون سفارشی",rt_type:"نوع",rt_val:"مقدار",
+set_t:"تنظیمات",tab_gen:"عمومی",tab_ports:"پورت‌ها",tab_tun:"TUN",tab_dns:"DNS",tab_core:"هسته",tab_hot:"کلیدها",
+s_lang:"زبان",s_auto:"شروع با ویندوز",s_tray:"کمینه به سینی",s_lan:"اشتراک در LAN",s_log:"سطح لاگ",s_mixed:"پورت Mixed",s_socks:"پورت SOCKS",s_http:"پورت HTTP",s_restart:"بعد از تغییر سرویس را ری‌استارت کن",s_admin:"نیاز به اجرای ادمین",s_stack:"Stack",s_strict:"Strict Route",s_dns:"سرور DNS",s_hijack:"Hijack DNS",s_core:"نوع هسته",s_path:"مسیر هسته",s_geo:"فایل‌های Geo",s_update:"بروزرسانی",geo_up:"فایل‌های Geo بروز شد (پروتوتایپ)",s_hshow:"نمایش/مخفی",s_hproxy:"پروکسی سیستم",s_htun:"تاگل TUN",
+sh_t:"اشتراک‌گذاری سرور",sh_copy:"کپی لینک",sh_img:"ذخیره QR",sh_tip:"با گوشی اسکن کن یا لینک را برای دوستت بفرست.",sh_saved:"QR ذخیره شد (پروتوتایپ)",sh_copied:"لینک کپی شد",
+ab_sub:"کلاینت پروکسی اوپن‌سورس ویندوز · MIT",
+log_start:"PhoenixNG نسخه ۱٫۰٫۰ اجرا شد (پروتوتایپ، بدون هسته)",log_tip:"راهنما: دابل‌کلیک فعال‌سازی، Ctrl+K دستورات",log_delay:"تست تأخیر...",log_delay_ok:"تست تأخیر تمام شد",log_speed:"تست سرعت...",log_speed_ok:"تست سرعت تمام شد",log_active:"سرور فعال: ",log_removed:"حذف شد: ",log_added:"سرور اضافه شد: ",log_sub:"بروزرسانی اشتراک‌ها...",log_proxy:"پروکسی سیستم: ",log_route:"مسیریابی: ",log_reload:"لیست بازخوانی شد",log_lang:"زبان: فارسی",log_theme:"تم: ",
+tip_config:"برای منوی کامل راست‌کلیک کن، یا با + اضافه کن",
+cx_add:"افزودن سرور",cx_import:"وارد کردن لینک‌ها از کلیپ‌برد",cx_sub:"وارد کردن اشتراک از کلیپ‌برد",cx_qr:"اسکن QR از صفحه",cx_rm:"حذف انتخاب‌شده",cx_copy:"کپی لینک اشتراک",cx_active:"تنظیم به‌عنوان سرور فعال",cx_up:"انتقال به بالا",cx_down:"انتقال به پایین",cx_all:"انتخاب همه",cx_ping:"تست تأخیر",cx_spd:"تست سرعت",cx_qrshow:"نمایش QR / اشتراک",cx_exp:"خروجی کانفیگ کلاینت",cx_first:"اول یک سرور انتخاب کن"}};
+var LANG='fa';
+function t(k){return (I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||k;}
+var THEME='light';
+function setTheme(th){THEME=th;document.documentElement.setAttribute('data-theme',th);
+ document.getElementById('themeBtn').textContent=th==='dark'?'☀':'☾';
+ var sl=document.getElementById('sLight'),sd=document.getElementById('sDark');
+ if(sl){sl.classList.toggle('on',th==='light');sd.classList.toggle('on',th==='dark');}
+ try{localStorage.setItem('proxn-theme',th);}catch(e){}}
+function toggleTheme(){setTheme(THEME==='dark'?'light':'dark');addLog(t('log_theme')+THEME,'inf');}
+var servers=[
+ {type:"VLESS",cls:"t-vless",en:"Germany - Frankfurt 01",fa:"آلمان - فرانکفورت ۱",addr:"de1.example.com",port:443,trans:"ws",tls:"tls",sub:"Free Nodes",delay:"-",speed:"-",up:"0 B",down:"0 B",tup:"1.2 GB",tdown:"8.4 GB"},
+ {type:"VMess",cls:"t-vmess",en:"Netherlands 02",fa:"هلند ۲",addr:"nl2.example.com",port:80,trans:"tcp",tls:"none",sub:"Free Nodes",delay:"-",speed:"-",up:"0 B",down:"0 B",tup:"300 MB",tdown:"2.1 GB"},
+ {type:"Trojan",cls:"t-trojan",en:"Finland fast",fa:"فنلاند پرسرعت",addr:"fi1.example.com",port:443,trans:"tcp",tls:"tls",sub:"Personal",delay:"-",speed:"-",up:"0 B",down:"0 B",tup:"0 B",tdown:"0 B"},
+ {type:"SS",cls:"t-ss",en:"UK Shadowsocks",fa:"انگلیس شدوساکس",addr:"uk1.example.com",port:8388,trans:"tcp",tls:"none",sub:"Free Nodes",delay:"-",speed:"-",up:"0 B",down:"0 B",tup:"56 MB",tdown:"410 MB"},
+ {type:"HY2",cls:"t-hy2",en:"US Hysteria2",fa:"آمریکا هایستریا۲",addr:"us1.example.com",port:8443,trans:"h2",tls:"tls",sub:"Personal",delay:"-",speed:"-",up:"0 B",down:"0 B",tup:"0 B",tdown:"0 B"},
+ {type:"TUIC",cls:"t-tuic",en:"France TUIC",fa:"فرانسه تروییک",addr:"fr1.example.com",port:443,trans:"quic",tls:"tls",sub:"Free Nodes",delay:"-",speed:"-",up:"0 B",down:"0 B",tup:"0 B",tdown:"0 B"},
+ {type:"WG",cls:"t-wg",en:"WireGuard DE",fa:"وایرگارد آلمان",addr:"wg.example.com",port:51820,trans:"udp",tls:"-",sub:"Personal",delay:"-",speed:"-",up:"0 B",down:"0 B",tup:"0 B",tdown:"0 B"}
+];
+var subs=[{name:"Free Nodes - Group 1",url:"https://example.com/sub/xxxx",info:"24 nodes",on:true},
+ {name:"Personal VLESS",url:"https://example.com/sub/yyyy",info:"3 nodes",on:true},
+ {name:"Old sub (disabled)",url:"https://example.com/sub/zzzz",info:"-",on:false}];
+var rules=[{n:"geosite:google",tp:"domain",act:"proxy"},{n:"geosite:cn",tp:"domain",act:"direct"},
+ {n:"geoip:private",tp:"ip",act:"direct"},{n:"geosite:category-ads",tp:"domain",act:"block"}];
+var sel=-1,act=-1;
+function rm(s){return LANG==='fa'?s.fa:s.en;}
+function render(){
+ var b=document.getElementById('srvBody');b.innerHTML='';
+ var f=document.getElementById('filterBox').value.toLowerCase();
+ var g=document.getElementById('groupSel').value,n=0;
+ servers.forEach(function(s,i){
+  if(f&&(rm(s)+' '+s.addr+' '+s.type).toLowerCase().indexOf(f)<0)return;
+  if(g!==t('g_all')&&s.sub!==g)return;
+  n++;
+  var tr=document.createElement('tr');
+  if(i===sel)tr.className+=' sel';if(i===act)tr.className+=' act';
+  var dc=s.delay==='-'||s.delay==='…'?'':(parseInt(s.delay)<120?'dg':(parseInt(s.delay)<250?'dm':'db'));
+  tr.innerHTML='<td><span class="tag '+s.cls+'">'+s.type+'</span></td><td class="rm">'+rm(s)+'</td><td class="num">'+s.addr+'</td><td class="num">'+s.port+'</td><td>'+s.trans+'</td><td>'+s.tls+'</td><td>'+s.sub+'</td><td class="num '+dc+'">'+s.delay+'</td><td class="num">'+s.speed+'</td><td class="num">'+s.up+'</td><td class="num">'+s.down+'</td><td class="num">'+s.tup+'</td><td class="num">'+s.tdown+'</td>';
+  tr.onclick=function(){sel=i;render();};
+  tr.ondblclick=function(){sel=i;setActive();};
+  tr.oncontextmenu=function(e){e.preventDefault();sel=i;render();showCtx(e);};
+  b.appendChild(tr);
+ });
+ document.getElementById('countLbl').textContent=n+' '+t('srv');
+}
+function renderSubs(){var w=document.getElementById('subList');w.innerHTML='';
+ subs.forEach(function(s){
+  var d=document.createElement('div');d.className='subitem';
+  d.innerHTML='<div class="dot'+(s.on?'':' off')+'"></div><div class="meta"><b>'+s.name+'</b><span class="num">'+s.url+' · '+s.info+'</span></div><button class="btng" onclick="toast(t(\'sub_updating\'))">'+t('sub_update')+'</button><button class="btng" onclick="toast(t(\'sub_edit\'))">'+t('sub_edit')+'</button>';
+  w.appendChild(d);});}
+function renderRules(){var w=document.getElementById('ruleList');w.innerHTML='';
+ rules.forEach(function(r,i){var d=document.createElement('div');d.className='rule';
+  d.innerHTML='<b class="num">'+r.n+'</b><span style="color:var(--sub)">'+r.tp+'</span><span class="ac '+r.act+'">'+r.act+'</span><button class="btng" style="padding:3px 10px" onclick="rules.splice('+i+',1);renderRules()">✕</button>';
+  w.appendChild(d);});}
+function addRule(){var v=document.getElementById('nrVal').value||'geosite:example';
+ rules.push({n:v,tp:document.getElementById('nrType').value,act:document.getElementById('nrAct').value});
+ document.getElementById('nrVal').value='';renderRules();}
+function testDelay(){addLog(t('log_delay'),'inf');toast('⇹ '+t('t_delay'));
+ servers.forEach(function(s){s.delay='…';});
+ document.getElementById('srvBody').classList.add('testing');render();
+ servers.forEach(function(s,i){setTimeout(function(){s.delay=(40+Math.floor(Math.random()*280))+'';render();
+  if(i===servers.length-1){document.getElementById('srvBody').classList.remove('testing');addLog(t('log_delay_ok'),'ok');updateStatus();}},300+i*220);});}
+function testSpeed(){addLog(t('log_speed'),'inf');toast('⚡ '+t('t_speed'));
+ servers.forEach(function(s,i){setTimeout(function(){s.speed=(2+Math.random()*48).toFixed(1);render();
+  if(i===servers.length-1)addLog(t('log_speed_ok'),'ok');},350+i*300);});}
+function autoBest(){var bi=-1,bd=1e9;servers.forEach(function(s,i){if(s.delay!=='-'&&s.delay!=='…'&&parseInt(s.delay)<bd){bd=parseInt(s.delay);bi=i;}});
+ if(bi<0){testDelay();return;}sel=bi;setActive();}
+function startSession(){sessStart=Date.now();sessUp=0;sessDown=0;}
+function setActive(){if(sel<0){toast(t('cx_first'));return;}
+ act=sel;startSession();render();updateStatus();addLog(t('log_active')+rm(servers[act]),'ok');toast(t('conn_to')+rm(servers[act]));}
+function disconnect(){if(act<0)return;act=-1;render();updateStatus();addLog(t('disced'),'wn');toast(t('disced'));}
+function fabAction(){if(act>=0){disconnect();return;}
+ var bi=-1,bd=1e9;servers.forEach(function(s,i){if(s.delay!=='-'&&s.delay!=='…'&&parseInt(s.delay)<bd){bd=parseInt(s.delay);bi=i;}});
+ if(bi<0){testDelay();toast('⇹ '+t('t_delay'));return;}sel=bi;setActive();}
+function updateStatus(){var m=document.getElementById('statusMsg'),fab=document.getElementById('fab');
+ if(act>=0){m.className='msg ok';var d=servers[act].delay;
+  m.innerHTML='● '+rm(servers[act])+' · <span class="num">'+(d==='-'||d==='…'?'—':d+' ms')+'</span>';
+  fab.classList.add('on');fab.classList.remove('pulse');}
+ else{m.className='msg err';m.textContent=t('st_invalid');fab.classList.remove('on');fab.classList.add('pulse');}}
+function reloadList(){render();addLog(t('log_reload'),'ok');toast('⟳');}
+function toggleTun(el){el.classList.toggle('off');var on=!el.classList.contains('off');addLog(on?'TUN ON (needs Admin)':'TUN OFF',on?'wn':'');}
+function toggleStats(){document.getElementById('statsPanel').classList.toggle('show');}
+/* session + chart */
+var sessStart=0,sessUp=0,sessDown=0,todayBase=2.4e9;
+var chD=[],chU=[];
+function fmt(n){if(n<1024)return Math.floor(n)+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';
+ if(n<1073741824)return (n/1048576).toFixed(1)+' MB';return (n/1073741824).toFixed(2)+' GB';}
+setInterval(function(){
+ if(act>=0){var d=(0.2+Math.random()*2.8)*1048576,u=d*(0.08+Math.random()*0.1);
+  sessDown+=d;sessUp+=u;
+  document.getElementById('stDown').textContent=fmt(sessDown);
+  document.getElementById('stUp').textContent=fmt(sessUp);
+  var s=Math.floor((Date.now()-sessStart)/1000);
+  var z=function(n){return ('0'+n).slice(-2);};
+  document.getElementById('stUptime').textContent=z(Math.floor(s/3600))+':'+z(Math.floor(s/60)%60)+':'+z(s%60);
+  chD.push(2+Math.random()*40);chU.push(1+Math.random()*10);
+ }else{chD.push(0);chU.push(0);}
+ document.getElementById('stToday').textContent=fmt(todayBase+sessDown+sessUp);
+ if(chD.length>90){chD.shift();chU.shift();}
+ drawChart();},700);
+function drawChart(){var c=document.getElementById('tchart');if(!c||!c.clientWidth)return;
+ var W=c.clientWidth,H=64;
+ if(c.width!==W)c.width=W;if(c.height!==H)c.height=H;
+ var x=c.getContext('2d');x.clearRect(0,0,W,H);
+ x.strokeStyle=THEME==='dark'?'rgba(255,255,255,.12)':'rgba(0,0,0,.08)';x.lineWidth=1;
+ for(var g=1;g<4;g++){x.beginPath();x.moveTo(0,H*g/4);x.lineTo(W,H*g/4);x.stroke();}
+ function line(a,col){if(a.length<2)return;var mx=Math.max.apply(null,a.concat([10]));
+  x.beginPath();a.forEach(function(v,i){var px=i/(89)*W,py=H-4-(v/mx)*(H-10);i?x.lineTo(px,py):x.moveTo(px,py);});
+  x.strokeStyle=col;x.lineWidth=2;x.lineJoin='round';x.stroke();
+  x.lineTo(W,H);x.lineTo(a.length?0:0,H);x.closePath();
+  var gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,col+'55');gr.addColorStop(1,col+'00');
+  x.fillStyle=gr;x.fill();}
+ line(chD,'#0a84ff');line(chU,'#22c55e');}
+/* ripple */
+document.addEventListener('pointerdown',function(e){
+ var b=e.target.closest&&e.target.closest('.btnp,.btng,.mi,.tab,.seg button,.tbtn,.winbtns button,.fab');
+ if(!b)return;var r=b.getBoundingClientRect(),s=document.createElement('span');
+ var sz=Math.max(r.width,r.height);s.className='rip';s.style.width=s.style.height=sz+'px';
+ s.style.left=(e.clientX-r.left-sz/2)+'px';s.style.top=(e.clientY-r.top-sz/2)+'px';
+ b.appendChild(s);setTimeout(function(){s.remove();},600);});
+/* scroll wave */
+var waveT=null;
+document.getElementById('gridCard').addEventListener('scroll',function(){
+ var tb=document.getElementById('toolbar');
+ if(tb.classList.contains('waving'))return;
+ var btns=tb.querySelectorAll('.btnp,.btng');
+ btns.forEach(function(b,i){b.style.animationDelay=(i*55)+'ms';});
+ tb.classList.add('waving');clearTimeout(waveT);
+ waveT=setTimeout(function(){tb.classList.remove('waving');btns.forEach(function(b){b.style.animationDelay='';});},750);});
+/* ctx */
+function showCtx(e){
+ var items=[['cx_add',"openDlg('srvDlg')"],['cx_import',"toast('✓')"],['cx_sub',"toast('✓')"],['cx_qr',"toast('◈')"],'sep',
+  ['cx_rm',"rmSel()"],['cx_copy',"copySel()"],['cx_active',"setActive()",1],'sep',
+  ['cx_up',"move(-1)"],['cx_down',"move(1)"],['cx_all',"toast('✓')"],'sep',
+  ['cx_ping',"testDelay()"],['cx_spd',"testSpeed()"],['cx_qrshow',"openShare()"],['cx_exp',"toast('✓')"]];
+ var c=document.getElementById('ctx');c.innerHTML='';
+ items.forEach(function(it){if(it==='sep'){var s=document.createElement('div');s.className='sep';c.appendChild(s);return;}
+  var d=document.createElement('div');d.className='ci';if(it[2])d.style.fontWeight='800';
+  d.textContent=t(it[0]);d.setAttribute('onclick',it[1]+';hideCtx()');c.appendChild(d);});
+ c.style.display='block';
+ c.style.left=Math.min(e.clientX,innerWidth-320)+'px';c.style.top=Math.min(e.clientY,innerHeight-500)+'px';}
+function hideCtx(){document.getElementById('ctx').style.display='none';}
+document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('.ctx'))hideCtx();});
+function rmSel(){if(sel<0){toast(t('cx_first'));return;}addLog(t('log_removed')+rm(servers[sel]),'wn');
+ servers.splice(sel,1);if(act===sel)act=-1;sel=-1;render();updateStatus();}
+function copySel(){if(sel<0){toast(t('cx_first'));return;}
+ try{navigator.clipboard.writeText('vless://...@'+servers[sel].addr+':'+servers[sel].port);}catch(e){}toast(t('sh_copied'));}
+function move(d){if(sel<0)return;var j=sel+d;if(j<0||j>=servers.length)return;
+ var x=servers[sel];servers[sel]=servers[j];servers[j]=x;
+ if(act===sel)act=j;else if(act===j)act=sel;sel=j;render();}
+/* dialogs */
+function openDlg(id){document.getElementById(id).classList.add('show');}
+function closeDlg(id){document.getElementById(id).classList.remove('show');}
+document.querySelectorAll('.ov').forEach(function(o){o.addEventListener('click',function(e){if(e.target===o)o.classList.remove('show');});});
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'){document.querySelectorAll('.ov.show').forEach(function(o){o.classList.remove('show');});hideCtx();}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPal();}});
+function swTab(btn,id){btn.parentElement.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});
+ btn.classList.add('on');btn.closest('.db').querySelectorAll('.pane').forEach(function(p){p.classList.remove('on');});
+ document.getElementById(id).classList.add('on');}
+var PMAP={VLESS:['r_addr','r_port','r_alias','r_id','r_enc','r_flow','r_trans','r_host','r_path','r_tls'],
+ VMess:['r_addr','r_port','r_alias','r_id','r_enc','r_trans','r_host','r_path','r_tls'],
+ Trojan:['r_addr','r_port','r_alias','r_pass','r_trans','r_host','r_path','r_tls'],
+ Shadowsocks:['r_addr','r_port','r_alias','r_pass','r_method'],
+ Hysteria2:['r_addr','r_port','r_alias','r_pass','r_obfs','r_tls'],
+ TUIC:['r_addr','r_port','r_alias','r_id','r_pass','r_host','r_tls'],
+ WireGuard:['r_addr','r_port','r_alias','r_priv','r_pub'],
+ Socks:['r_addr','r_port','r_alias','r_user','r_pass'],HTTP:['r_addr','r_port','r_alias','r_user','r_pass']};
+function protoChanged(){var p=document.getElementById('protoSel').value;
+ document.getElementById('srvTitle').textContent='['+p+'] · '+t('cx_add');
+ ['r_addr','r_port','r_alias','r_id','r_user','r_pass','r_enc','r_method','r_flow','r_trans','r_host','r_path','r_tls','r_obfs','r_priv','r_pub'].forEach(function(id){
+  document.getElementById(id).classList.toggle('hide',PMAP[p].indexOf(id)<0);});}
+function genUUID(){var u='xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return (c==='x'?r:(r&0x3|0x8)).toString(16);});document.getElementById('f_uuid').value=u;}
+function saveServer(){var p=document.getElementById('protoSel').value;
+ var tag={VLESS:'t-vless',VMess:'t-vmess',Trojan:'t-trojan',Shadowsocks:'t-ss',Hysteria2:'t-hy2',TUIC:'t-tuic',WireGuard:'t-wg',Socks:'t-sk',HTTP:'t-sk'}[p];
+ servers.push({type:p==='Shadowsocks'?'SS':(p==='Hysteria2'?'HY2':(p==='WireGuard'?'WG':p.toUpperCase().slice(0,6))),cls:tag,en:'New '+p,fa:'سرور جدید '+p,addr:'new.example.com',port:443,trans:'tcp',tls:'tls',sub:'Manual',delay:'-',speed:'-',up:'0 B',down:'0 B',tup:'0 B',tdown:'0 B'});
+ render();closeDlg('srvDlg');addLog(t('log_added')+p,'ok');}
+function addSub(){var v=document.getElementById('newSub').value;if(!v)return;
+ subs.push({name:v.slice(0,32),url:v,info:'0 nodes',on:true});document.getElementById('newSub').value='';renderSubs();addLog(t('log_sub'),'inf');}
+function openShare(){if(sel<0){toast(t('cx_first'));return;}
+ var link='vless://uuid-here@'+servers[sel].addr+':'+servers[sel].port+'?security=tls#'+encodeURIComponent(rm(servers[sel]));
+ document.getElementById('shareUrl').textContent=link;drawQR(link);openDlg('shareDlg');}
+function copyShare(){try{navigator.clipboard.writeText(document.getElementById('shareUrl').textContent);}catch(e){}toast(t('sh_copied'));}
+function drawQR(txt){var c=document.getElementById('qrCanvas'),x=c.getContext('2d'),N=25,cell=210/N;
+ x.fillStyle='#fff';x.fillRect(0,0,210,210);x.fillStyle='#1d1d1f';
+ var h=0;for(var i=0;i<txt.length;i++)h=(h*31+txt.charCodeAt(i))>>>0;
+ function rnd(){h=(h*1103515245+12345)>>>0;return h/4294967296;}
+ function finder(cx,cy){x.fillRect(cx*cell,cy*cell,7*cell,7*cell);x.fillStyle='#fff';x.fillRect((cx+1)*cell,(cy+1)*cell,5*cell,5*cell);x.fillStyle='#1d1d1f';x.fillRect((cx+2)*cell,(cy+2)*cell,3*cell,3*cell);}
+ for(var r=0;r<N;r++)for(var q=0;q<N;q++){var inF=(r<8&&q<8)||(r<8&&q>=N-8)||(r>=N-8&&q<8);if(!inF&&rnd()>.52)x.fillRect(q*cell,r*cell,cell,cell);}
+ finder(0,0);finder(N-7,0);finder(0,N-7);}
+/* palette */
+var palItems=[],palIdx=0;
+function openPal(){openDlg('palDlg');var i=document.getElementById('palInput');i.value='';renderPal();
+ setTimeout(function(){i.focus();},50);}
+function palActions(){return [
+ {ic:'＋',lb:t('cx_add'),run:function(){openDlg('srvDlg');}},
+ {ic:'⇹',lb:t('cx_ping'),run:testDelay},
+ {ic:'⚡',lb:t('cx_spd'),run:testSpeed},
+ {ic:'★',lb:t('t_best'),run:autoBest},
+ {ic:'⏻',lb:act>=0?t('disconnect'):t('connect'),run:fabAction},
+ {ic:'📦',lb:t('sub_upall'),run:function(){addLog(t('log_sub'),'inf');toast(t('sub_updating'));}},
+ {ic:'◐',lb:t('theme'),run:toggleTheme},
+ {ic:'🌐',lb:'EN / فارسی',run:function(){setLang(LANG==='fa'?'en':'fa');}},
+ {ic:'▦',lb:t('stats'),run:toggleStats},
+ {ic:'⚙',lb:t('m_set'),run:function(){openDlg('setDlg');}},
+ {ic:'⑂',lb:t('m_route'),run:function(){openDlg('routeDlg');}}];}
+function renderPal(){var q=document.getElementById('palInput').value.toLowerCase();
+ palItems=palActions().filter(function(a){return !q||a.lb.toLowerCase().indexOf(q)>=0;});
+ servers.forEach(function(s,i){var n=rm(s);if(!q||(n+' '+s.addr).toLowerCase().indexOf(q)>=0)
+  palItems.push({ic:'🔌',lb:n+' · '+s.addr,sv:i,run:(function(idx){return function(){sel=idx;setActive();};})(i)});});
+ palIdx=0;drawPal();}
+function drawPal(){var w=document.getElementById('palList');w.innerHTML='';
+ if(!palItems.length){w.innerHTML='<div style="padding:16px;color:var(--sub)">—</div>';return;}
+ palItems.slice(0,14).forEach(function(a,i){var d=document.createElement('div');
+  d.className='pitem'+(i===palIdx?' sel':'');
+  d.innerHTML='<div class="pi">'+a.ic+'</div><span>'+a.lb+'</span>'+(a.sv!=null?'<small>'+servers[a.sv].type+'</small>':'');
+  d.onclick=function(){closeDlg('palDlg');a.run();};
+  d.onmousemove=function(){if(palIdx!==i){palIdx=i;drawPal();}};
+  w.appendChild(d);});}
+function palKey(e){var n=Math.min(palItems.length,14);
+ if(e.key==='ArrowDown'){e.preventDefault();palIdx=(palIdx+1)%n;drawPal();}
+ else if(e.key==='ArrowUp'){e.preventDefault();palIdx=(palIdx-1+n)%n;drawPal();}
+ else if(e.key==='Enter'&&palItems[palIdx]){closeDlg('palDlg');palItems[palIdx].run();}}
+/* log + toast */
+function addLog(m,cls){var a=document.getElementById('logArea'),d=new Date();
+ var z=function(n){return ('0'+n).slice(-2);};
+ var div=document.createElement('div');div.innerHTML='<span class="lt num">'+z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds())+'</span> <span class="'+(cls||'inf')+'">'+m.replace(/</g,'&lt;')+'</span>';
+ a.appendChild(div);
+ if(!document.getElementById('swSc').classList.contains('off'))a.scrollTop=a.scrollHeight;}
+function filterLog(q){document.querySelectorAll('#logArea div').forEach(function(l){l.style.display=!q||l.textContent.toLowerCase().indexOf(q.toLowerCase())>=0?'':'none';});}
+function clearLog(){document.getElementById('logArea').innerHTML='';}
+var toastT=null;
+function toast(m){var e=document.getElementById('toast');e.textContent=m;e.style.display='block';clearTimeout(toastT);toastT=setTimeout(function(){e.style.display='none';},2200);}
+function setLang(l){LANG=l;applyLang();}
+function applyLang(){
+ document.documentElement.lang=LANG;document.documentElement.dir=LANG==='fa'?'rtl':'ltr';
+ document.querySelectorAll('[data-i18n]').forEach(function(el){el.textContent=t(el.dataset.i18n);});
+ document.querySelectorAll('[data-i18n-ph]').forEach(function(el){el.placeholder=t(el.dataset.i18nPh);});
+ document.getElementById('btnEN').classList.toggle('on',LANG==='en');
+ document.getElementById('btnFA').classList.toggle('on',LANG==='fa');
+ var se=document.getElementById('sEN'),sf=document.getElementById('sFA');
+ if(se){se.classList.toggle('on',LANG==='en');sf.classList.toggle('on',LANG==='fa');}
+ document.getElementById('groupSel').options[0].text=t('g_all');
+ render();renderSubs();renderRules();protoChanged();updateStatus();}
+try{var sv=localStorage.getItem('proxn-theme');if(sv==='dark'||sv==='light')THEME=sv;}catch(e){}
+setTheme(THEME);
+render();renderSubs();renderRules();applyLang();genUUID();
+addLog(t('log_start'),'ok');addLog(t('log_tip'),'');
+</script>
+</body>
+</html>

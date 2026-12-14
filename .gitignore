@@ -1,0 +1,28 @@
+## Visual Studio + .NET + Windows - gitignore حداقلی
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+TestResults/
+publish/
+
+# فایل‌های محلی حاوی کلید - هرگز کامیت نشوند
+appsettings.Local.json
+*.Local.json
+.env
+.env.local
+secrets.json
+
+# سیستم‌عامل
+Thumbs.db
+Desktop.ini
+
+# خروجی بیلد و انتشار
+publish/
+publish-engine/
+*.zip
+out/
+bin/
+obj/
+.vs/

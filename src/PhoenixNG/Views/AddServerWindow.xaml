@@ -1,0 +1,99 @@
+<Window x:Class="PhoenixNG.Views.AddServerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Server" Height="620" Width="640"
+        Background="{DynamicResource Bg0}" Foreground="{DynamicResource Text}"
+        FontFamily="Segoe UI" WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Button x:Name="BtnImport" Content="Import from file / links" Click="BtnImport_Click" HorizontalAlignment="Left"/>
+                <StackPanel Orientation="Horizontal" Margin="0,4">
+                    <TextBlock Text="Protocol" Width="150"/>
+                    <ComboBox x:Name="CmbProto" Width="220"/>
+                </StackPanel>
+                <StackPanel x:Name="RowAddr" Orientation="Horizontal" Margin="0,4">
+                    <TextBlock Text="Address" Width="150"/>
+                    <TextBox x:Name="TxtAddr" Width="380"/>
+                </StackPanel>
+                <StackPanel x:Name="RowPort" Orientation="Horizontal" Margin="0,4">
+                    <TextBlock Text="Port" Width="150"/>
+                    <TextBox x:Name="TxtPort" Width="120"/>
+                </StackPanel>
+                <StackPanel x:Name="RowAlias" Orientation="Horizontal" Margin="0,4">
+                    <TextBlock Text="Alias" Width="150"/>
+                    <TextBox x:Name="TxtAlias" Width="380"/>
+                </StackPanel>
+                <StackPanel x:Name="RowId" Orientation="Horizontal" Margin="0,4">
+                    <TextBlock Text="UUID" Width="150"/>
+                    <TextBox x:Name="TxtId" Width="270"/>
+                    <Button x:Name="BtnGen" Content="Generate" Click="BtnGen_Click"/>
+                </StackPanel>
+                <StackPanel x:Name="RowUser" Orientation="Horizontal" Margin="0,4">
+                    <TextBlock Text="Username" Width="150"/>
+                    <TextBox x:Name="TxtUser" Width="380"/>
+                </StackPanel>
+                <StackPanel x:Name="RowPass" Orientation="Horizontal" Margin="0,4">
+                    <TextBlock Text="Password / Key" Width="150"/>
+                    <TextBox x:Name="TxtPass" Width="380"/>
+                </StackPanel>
+                <StackPanel x:Name="RowEnc" Orientation="Horizontal" Margin="0,4">
+                    <TextBlock Text="Encryption" Width="150"/>
+                    <ComboBox x:Name="CmbEnc" Width="220"/>
+                </StackPanel>
+                <StackPanel x:Name="RowMethod" Orientation="Horizontal" Margin="0,4">
+                    <TextBlock Text="SS method" Width="150"/>
+                    <ComboBox x:Name="CmbMethod" Width="220"/>
+                </StackPanel>
+                <StackPanel x:Name="RowFlow" Orientation="Horizontal" Margin="0,4">
+                    <TextBlock Text="Flow" Width="150"/>
+                    <ComboBox x:Name="CmbFlow" Width="220"/>
+                </StackPanel>
+                <StackPanel x:Name="RowTrans" Orientation="Horizontal" Margin="0,4">
+                    <TextBlock Text="Transport" Width="150"/>
+                    <ComboBox x:Name="CmbTrans" Width="220"/>
+                </StackPanel>
+                <StackPanel x:Name="RowHost" Orientation="Horizontal" Margin="0,4">
+                    <TextBlock Text="Host" Width="150"/>
+                    <TextBox x:Name="TxtHost" Width="380"/>
+                </StackPanel>
+                <StackPanel x:Name="RowPath" Orientation="Horizontal" Margin="0,4">
+                    <TextBlock Text="Path" Width="150"/>
+                    <TextBox x:Name="TxtPath" Width="380"/>
+                </StackPanel>
+                <StackPanel x:Name="RowTls" Orientation="Horizontal" Margin="0,4">
+                    <TextBlock Text="Security" Width="150"/>
+                    <ComboBox x:Name="CmbTls" Width="220"/>
+                </StackPanel>
+                <StackPanel x:Name="RowObfs" Orientation="Horizontal" Margin="0,4">
+                    <TextBlock Text="Obfs" Width="150"/>
+                    <TextBox x:Name="TxtObfs" Width="380"/>
+                </StackPanel>
+                <StackPanel x:Name="RowPriv" Orientation="Horizontal" Margin="0,4">
+                    <TextBlock Text="Private key" Width="150"/>
+                    <TextBox x:Name="TxtPriv" Width="380"/>
+                </StackPanel>
+                <StackPanel x:Name="RowPub" Orientation="Horizontal" Margin="0,4">
+                    <TextBlock Text="Peer public key" Width="150"/>
+                    <TextBox x:Name="TxtPub" Width="380"/>
+                </StackPanel>
+                <StackPanel x:Name="RowPKey" Orientation="Horizontal" Margin="0,4">
+                    <TextBlock Text="Reality public key" Width="150"/>
+                    <TextBox x:Name="TxtPKey" Width="380"/>
+                </StackPanel>
+                <StackPanel x:Name="RowShort" Orientation="Horizontal" Margin="0,4">
+                    <TextBlock Text="Reality short id" Width="150"/>
+                    <TextBox x:Name="TxtShort" Width="380"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,12,0,0">
+            <Button x:Name="BtnOK" Content="OK" Width="90" IsDefault="True" Click="BtnOK_Click"/>
+            <Button x:Name="BtnCancel" Content="Cancel" Width="90" IsCancel="True" Margin="12,0,0,0"/>
+        </StackPanel>
+    </Grid>
+</Window>
