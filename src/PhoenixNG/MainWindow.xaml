@@ -49,7 +49,7 @@
             </Grid.RowDefinitions>
 
             <!-- top bar -->
-            <Border Grid.Row="0" Style="{StaticResource GlassCard}" Padding="12,8">
+            <Border Grid.Row="0" Style="{StaticResource GlassCard}" Padding="12,8" MouseLeftButtonDown="TopBar_Drag">
                 <DockPanel LastChildFill="False">
                     <Border Width="38" Height="38" CornerRadius="12" Background="{StaticResource LogoGrad}" DockPanel.Dock="Left">
                         <Border.Effect><DropShadowEffect Color="#0A84FF" Opacity="0.4" BlurRadius="14" ShadowDepth="4" Direction="270"/></Border.Effect>
@@ -61,7 +61,7 @@
                         <TextBlock Text="PhoenixNG" FontWeight="Bold" FontSize="14"/>
                         <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
                             <Border Style="{StaticResource Chip}" Margin="0,0,6,0">
-                                <TextBlock x:Name="LblVer" Text="V1.4.1" Foreground="{DynamicResource AccTint}" FontSize="11" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="LblVer" Text="V1.4.2" Foreground="{DynamicResource AccTint}" FontSize="11" FontWeight="SemiBold"/>
                             </Border>
                             <Border Style="{StaticResource Chip}" Margin="0">
                                 <TextBlock x:Name="LblAdmin" Text="" Foreground="{DynamicResource SubText}" FontSize="11"/>

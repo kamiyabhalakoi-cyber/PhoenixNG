@@ -24,3 +24,12 @@ jobs:
           dotnet-version: "8.0.x"
       - name: Build WPF app
         run: dotnet build src/PhoenixNG/PhoenixNG.csproj -c Release
+      - name: Smoke test on real Windows
+        run: src/PhoenixNG/bin/Release/net8.0-windows/PhoenixNG.exe --smoke
+      - name: Upload smoke screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-${{ github.sha }}
+          path: src/PhoenixNG/bin/Release/net8.0-windows/smoke-out/
+          if-no-files-found: warn

@@ -6,7 +6,7 @@ using PhoenixNG.Helpers;
 
 namespace PhoenixNG.Views;
 
-public partial class RoutingWindow : Window
+public partial class RoutingWindow : ChromeWindow
 {
     readonly AppConfig _cfg;
     readonly ObservableCollection<RouteRule> _rules = new();

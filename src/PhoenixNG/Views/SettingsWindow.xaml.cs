@@ -7,7 +7,7 @@ using PhoenixNG.Helpers;
 
 namespace PhoenixNG.Views;
 
-public partial class SettingsWindow : Window
+public partial class SettingsWindow : ChromeWindow
 {
     readonly AppConfig _cfg;
 

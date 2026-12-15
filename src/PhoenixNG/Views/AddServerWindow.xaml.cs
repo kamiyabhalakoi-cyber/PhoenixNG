@@ -8,7 +8,7 @@ using PhoenixNG.Helpers;
 
 namespace PhoenixNG.Views;
 
-public partial class AddServerWindow : Window
+public partial class AddServerWindow : ChromeWindow
 {
     public ServerItem? Result { get; private set; }
     readonly string _keepId;

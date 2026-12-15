@@ -9,7 +9,7 @@ using PhoenixNG.Helpers;
 
 namespace PhoenixNG.Views;
 
-public partial class ShareWindow : Window
+public partial class ShareWindow : ChromeWindow
 {
     readonly string _link;
     byte[] _png = Array.Empty<byte>();

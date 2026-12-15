@@ -73,7 +73,7 @@ public partial class MainWindow : Window
         _chartTimer.Interval = TimeSpan.FromMilliseconds(700);
         _chartTimer.Tick += (_, _) => PushChart();
         _chartTimer.Start();
-        BuildTray();
+        try { BuildTray(); } catch { }
         try
         {
             bool admin = new WindowsPrincipal(WindowsIdentity.GetCurrent())
@@ -503,6 +503,27 @@ public partial class MainWindow : Window
         catch { try { LogoImg.Visibility = Visibility.Collapsed; } catch { } }
     }
 
+    static string Ver() => System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "";
+
+    void TopBar_Drag(object sender, MouseButtonEventArgs e)
+    {
+        if (e.LeftButton != MouseButtonState.Pressed) return;
+        DependencyObject? s = e.Source as DependencyObject;
+        while (s != null) { if (s is Button) return; s = VisualTreeHelper.GetParent(s); }
+        try { DragMove(); e.Handled = true; } catch { }
+    }
+
+    internal void SmokeSeed()
+    {
+        _cfg.Servers.Add(new ServerItem { Type = "VLESS", Address = "example.com", Port = 443, Remarks = "demo-vless", DelayMs = 87, SpeedMbps = 12.5, SubGroup = "Manual", TotalUp = 123456, TotalDown = 987654 });
+        _cfg.Servers.Add(new ServerItem { Type = "SS", Address = "1.2.3.4", Port = 8388, Remarks = "demo-ss", DelayMs = 320, SubGroup = "Sub1" });
+        _cfg.Servers.Add(new ServerItem { Type = "Trojan", Address = "t.example.org", Port = 443, Remarks = "demo-trojan", SubGroup = "Sub1" });
+        _cfg.ActiveServerId = _cfg.Servers[0].Id;
+        RefreshGroups();
+        RefreshGrid();
+        UpdateStatus();
+    }
+
     void OnThemeChanged()
     {
         try { Dispatcher.Invoke(() => { RefreshLogColors(); UpdateStatus(); }); } catch { }
@@ -657,7 +678,7 @@ public partial class MainWindow : Window
 
     void BtnHelp_Click(object sender, RoutedEventArgs e)
     {
-        Msg("PhoenixNG V1.2.0\nOpen-source Windows proxy client (MIT).\nCores: Xray / sing-box / mihomo.\nHotkeys: Ctrl+Shift+P show, Ctrl+Shift+S proxy, Ctrl+Shift+T TUN, Ctrl+K commands.");
+        Msg("PhoenixNG v" + Ver() + "\nOpen-source Windows proxy client (MIT).\nCores: Xray / sing-box / mihomo.\nHotkeys: Ctrl+Shift+P show, Ctrl+Shift+S proxy, Ctrl+Shift+T TUN, Ctrl+K commands.");
     }
 
     void BtnSubs_Click(object sender, RoutedEventArgs e)

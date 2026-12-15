@@ -7,7 +7,7 @@ using PhoenixNG.Helpers;
 
 namespace PhoenixNG.Views;
 
-public partial class CommandWindow : Window
+public partial class CommandWindow : ChromeWindow
 {
     readonly List<(string label, string code)> _all;
     List<(string label, string code)> _view = new();

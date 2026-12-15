@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Windows;
 using PhoenixNG.Core;
 
@@ -9,6 +10,14 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        if (e.Args.Any(a => a == "--smoke"))
+        {
+            int fails = 0;
+            try { fails = PhoenixNG.Helpers.Smoke.Run(); }
+            catch (Exception ex) { try { Console.WriteLine("SMOKE FATAL: " + ex); } catch { } fails = 99; }
+            Shutdown(Math.Min(fails, 100));
+            return;
+        }
         try
         {
             var cfg = Store.Load();

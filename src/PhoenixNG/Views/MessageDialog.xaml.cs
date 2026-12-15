@@ -9,7 +9,7 @@ public partial class MessageDialog : Window
     readonly MessageBoxResult _a;
     readonly MessageBoxResult _b;
 
-    MessageDialog(string text, string caption, MessageBoxButton buttons, MessageBoxImage icon)
+    internal MessageDialog(string text, string caption, MessageBoxButton buttons, MessageBoxImage icon)
     {
         InitializeComponent();
         Title = caption;

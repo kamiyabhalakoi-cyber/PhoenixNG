@@ -7,7 +7,7 @@ using PhoenixNG.Helpers;
 
 namespace PhoenixNG.Views;
 
-public partial class SubscriptionWindow : Window
+public partial class SubscriptionWindow : ChromeWindow
 {
     readonly AppConfig _cfg;
     readonly ObservableCollection<SubItem> _subs = new();
