@@ -147,23 +147,23 @@ public partial class AddServerWindow : Window
         try
         {
             var items = SubscriptionService.ParseContent(File.ReadAllText(d.FileName), "Import");
-            if (items.Count == 0) { MessageBox.Show("No links found.", "PhoenixNG"); return; }
+            if (items.Count == 0) { MessageDialog.Show("No links found.", "PhoenixNG"); return; }
             Prefill(items[0]);
             ApplyProto();
         }
-        catch (Exception ex) { MessageBox.Show(ex.Message, "PhoenixNG"); }
+        catch (Exception ex) { MessageDialog.Show(ex.Message, "PhoenixNG"); }
     }
 
     void BtnOK_Click(object sender, RoutedEventArgs e)
     {
         if (string.IsNullOrWhiteSpace(TxtAddr.Text))
         {
-            MessageBox.Show("Address is required.", "PhoenixNG");
+            MessageDialog.Show("Address is required.", "PhoenixNG");
             return;
         }
         if (!int.TryParse(TxtPort.Text.Trim(), out int port) || port < 1 || port > 65535)
         {
-            MessageBox.Show("Port must be 1-65535.", "PhoenixNG");
+            MessageDialog.Show("Port must be 1-65535.", "PhoenixNG");
             return;
         }
         string proto = (CmbProto.SelectedItem as string) ?? "VLESS";
