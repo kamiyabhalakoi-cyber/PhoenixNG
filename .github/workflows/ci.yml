@@ -25,7 +25,10 @@ jobs:
       - name: Build WPF app
         run: dotnet build src/PhoenixNG/PhoenixNG.csproj -c Release
       - name: Smoke test on real Windows
-        run: src/PhoenixNG/bin/Release/net8.0-windows/PhoenixNG.exe --smoke
+        run: |
+          $p = Start-Process -FilePath "src/PhoenixNG/bin/Release/net8.0-windows/PhoenixNG.exe" -ArgumentList "--smoke" -Wait -PassThru -NoNewWindow
+          if (Test-Path "src/PhoenixNG/bin/Release/net8.0-windows/smoke-out/smoke.log") { Get-Content "src/PhoenixNG/bin/Release/net8.0-windows/smoke-out/smoke.log" }
+          exit $p.ExitCode
       - name: Upload smoke screenshots
         if: always()
         uses: actions/upload-artifact@v4
