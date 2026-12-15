@@ -54,9 +54,11 @@ public static class Smoke
     {
         try
         {
+            Window w = make();
             Theme.Apply(theme);
             Pump();
-            Window w = make();
+            Try(() => w.UpdateLayout());
+            Pump();
             try
             {
                 w.WindowStartupLocation = WindowStartupLocation.Manual;

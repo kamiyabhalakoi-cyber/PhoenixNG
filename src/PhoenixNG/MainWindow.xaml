@@ -69,12 +69,12 @@
                         </StackPanel>
                     </StackPanel>
                     <Button x:Name="BtnLang" Content="EN" Click="BtnLang_Click" DockPanel.Dock="Right" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
-                    <Button x:Name="BtnTheme" Content="\u263E" Click="BtnTheme_Click" DockPanel.Dock="Right" Style="{StaticResource ToolBtn}" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
-                    <Button x:Name="BtnPal" Content="\u2318K" Click="BtnPal_Click" DockPanel.Dock="Right" Style="{StaticResource ToolBtn}" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
+                    <Button x:Name="BtnTheme" Content="&#x263E;" Click="BtnTheme_Click" DockPanel.Dock="Right" Style="{StaticResource ToolBtn}" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
+                    <Button x:Name="BtnPal" Content="&#x2318;K" Click="BtnPal_Click" DockPanel.Dock="Right" Style="{StaticResource ToolBtn}" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
                     <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="8,0,0,0">
-                        <Button x:Name="BtnMin" Content="\u2013" Click="BtnMin_Click" Width="42" Height="30" FontSize="12" Background="Transparent" BorderThickness="0" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
-                        <Button x:Name="BtnMax" Content="\u25A2" Click="BtnMax_Click" Width="42" Height="30" FontSize="12" Background="Transparent" BorderThickness="0" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
-                        <Button x:Name="BtnClose" Content="\u2715" Click="BtnClose_Click" Width="42" Height="30" FontSize="12" Background="Transparent" BorderThickness="0" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
+                        <Button x:Name="BtnMin" Content="&#x2013;" Click="BtnMin_Click" Width="42" Height="30" FontSize="12" Background="Transparent" BorderThickness="0" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
+                        <Button x:Name="BtnMax" Content="&#x25A2;" Click="BtnMax_Click" Width="42" Height="30" FontSize="12" Background="Transparent" BorderThickness="0" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
+                        <Button x:Name="BtnClose" Content="&#x2715;" Click="BtnClose_Click" Width="42" Height="30" FontSize="12" Background="Transparent" BorderThickness="0" shell:WindowChrome.IsHitTestVisibleInChrome="True"/>
                     </StackPanel>
                 </DockPanel>
             </Border>

@@ -16,7 +16,7 @@
         <ListBox Grid.Row="1" x:Name="Lst" Margin="0,8"
                  MouseDoubleClick="Lst_DoubleClick" KeyDown="Lst_KeyDown"
                  Background="{DynamicResource InputBg}" Foreground="{DynamicResource Text}"
-                 BorderBrush="{DynamicResource CardBorder}"/>
+                 BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"/>
         <TextBlock Grid.Row="2" Text="↑↓ navigate · Enter run · Esc close" Foreground="{DynamicResource SubText}"/>
     </Grid>
 </views:ChromeWindow>

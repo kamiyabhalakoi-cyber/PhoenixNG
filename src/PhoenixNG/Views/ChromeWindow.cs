@@ -17,6 +17,7 @@ public class ChromeWindow : Window
         ShowInTaskbar = false;
         ResizeMode = ResizeMode.NoResize;
         FontFamily = new FontFamily("Segoe UI");
+        SetResourceReference(StyleProperty, typeof(ChromeWindow));
     }
 
     public override void OnApplyTemplate()

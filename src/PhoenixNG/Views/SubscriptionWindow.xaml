@@ -14,7 +14,7 @@
         </Grid.RowDefinitions>
         <ListBox Grid.Row="0" x:Name="Lst" SelectionChanged="Lst_Changed"
                  Background="{DynamicResource InputBg}" Foreground="{DynamicResource Text}"
-                 BorderBrush="{DynamicResource CardBorder}"/>
+                 BorderBrush="{DynamicResource CardBorder}" BorderThickness="1"/>
         <TextBlock Grid.Row="1" x:Name="LblUrl" Text="" Foreground="{DynamicResource SubText}"
                    TextTrimming="CharacterEllipsis" Margin="0,4"/>
         <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,6">
