@@ -123,7 +123,7 @@ public partial class SettingsWindow : Window
         }
         catch (Exception ex)
         {
-            MessageBox.Show("Auto-start failed: " + ex.Message, "PhoenixNG");
+            MessageDialog.Show("Auto-start failed: " + ex.Message, "PhoenixNG");
         }
     }
 }

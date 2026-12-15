@@ -1,6 +1,7 @@
 <Application x:Class="PhoenixNG.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:helpers="clr-namespace:PhoenixNG.Helpers"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
         <ResourceDictionary>
@@ -136,6 +137,7 @@
                 <Setter Property="Cursor" Value="Hand"/>
                 <Setter Property="SnapsToDevicePixels" Value="True"/>
                 <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="helpers:Ripple.Enabled" Value="True"/>
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="Button">
@@ -144,6 +146,7 @@
                                 <Grid>
                                     <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
                                     <Border x:Name="Hov" CornerRadius="12" Background="White" Opacity="0" IsHitTestVisible="False"/>
+                                    <Canvas x:Name="RipCanvas" IsHitTestVisible="False"/>
                                 </Grid>
                             </Border>
                             <ControlTemplate.Triggers>
@@ -203,6 +206,7 @@
                 <Setter Property="Foreground" Value="White"/>
                 <Setter Property="BorderThickness" Value="0"/>
                 <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="helpers:Ripple.Brush" Value="#59FFFFFF"/>
                 <Setter Property="Effect">
                     <Setter.Value><DropShadowEffect Color="#007AFF" Opacity="0.35" BlurRadius="12" ShadowDepth="3" Direction="270"/></Setter.Value>
                 </Setter>

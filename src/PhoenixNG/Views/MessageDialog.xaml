@@ -1,0 +1,25 @@
+<Window x:Class="PhoenixNG.Views.MessageDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PhoenixNG" Width="440" SizeToContent="Height"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" KeyDown="Window_KeyDown">
+    <Border CornerRadius="18" Background="{DynamicResource Dlg}" BorderBrush="{DynamicResource GlassStroke}" BorderThickness="1" Padding="20" Margin="16" SnapsToDevicePixels="True" MouseLeftButtonDown="Zone_Drag">
+        <Border.Effect><DropShadowEffect Color="{DynamicResource ShadowCol}" Opacity="0.35" BlurRadius="30" ShadowDepth="10" Direction="270"/></Border.Effect>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,16">
+                <TextBlock x:Name="Ico" Text="&#x24D8;" FontSize="30" Margin="0,0,12,0" VerticalAlignment="Top"/>
+                <TextBlock x:Name="Txt" Text="" FontSize="13.5" TextWrapping="Wrap" Width="320" VerticalAlignment="Center"/>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="BtnA" Content="OK" Click="BtnA_Click" Style="{StaticResource PrimaryBtn}" MinWidth="96"/>
+                <Button x:Name="BtnB" Content="Cancel" Click="BtnB_Click" MinWidth="96" Visibility="Collapsed"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

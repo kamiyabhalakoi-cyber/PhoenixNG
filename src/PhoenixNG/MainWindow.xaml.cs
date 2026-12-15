@@ -127,7 +127,7 @@ public partial class MainWindow : Window
     }
 
     ServerItem? Sel => Grid.SelectedItem as ServerItem;
-    void Msg(string s) => MessageBox.Show(s, "PhoenixNG");
+    void Msg(string s) => MessageDialog.Show(s);
 
     void RefreshGroups()
     {
@@ -152,6 +152,7 @@ public partial class MainWindow : Window
             n++;
         }
         LblCount.Text = n + " " + Lang.G("servers");
+        EmptyHint.Visibility = n == 0 ? Visibility.Visible : Visibility.Collapsed;
         var act = _rows.FirstOrDefault(s => s.Id == _cfg.ActiveServerId);
         if (act != null) Grid.SelectedItem = act;
     }
@@ -182,6 +183,7 @@ public partial class MainWindow : Window
         int[] idx = { 0, 1, 2, 3, 4, 6, 7, 8, 9 };
         for (int k = 0; k < idx.Length; k++)
             ((MenuItem)cm.Items[idx[k]]).Header = ctx[k];
+        EmptyHint.Text = "\U0001F4ED  " + Lang.G("emptyhint");
         BtnClearLog.Content = Lang.G("clear");
         ChkAutoRef.Content = Lang.G("autoref");
         ChkAutoScroll.Content = Lang.G("autosc");
@@ -271,7 +273,7 @@ public partial class MainWindow : Window
         catch (FileNotFoundException ex)
         {
             Logger.Error(ex.Message);
-            var r = MessageBox.Show(Lang.G("coremissing") + "\n\nOpen Settings > Core to download it now?",
+            var r = MessageDialog.Show(Lang.G("coremissing") + "\n\nOpen Settings > Core to download it now?",
                 "PhoenixNG", MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (r == MessageBoxResult.Yes)
             {
@@ -376,6 +378,30 @@ public partial class MainWindow : Window
         Show();
         WindowState = WindowState.Normal;
         Activate();
+    }
+
+    void BtnMin_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+
+    void BtnMax_Click(object sender, RoutedEventArgs e) =>
+        WindowState = WindowState == WindowState.Maximized ? WindowState.Normal : WindowState.Maximized;
+
+    void BtnClose_Click(object sender, RoutedEventArgs e) => Close();
+
+    void Window_StateChanged(object sender, EventArgs e)
+    {
+        bool max = WindowState == WindowState.Maximized;
+        RootBorder.CornerRadius = new CornerRadius(max ? 0 : 18);
+        BtnMax.Content = max ? "\u2750" : "\u25A2";
+        if (max)
+        {
+            MaxWidth = SystemParameters.WorkArea.Width;
+            MaxHeight = SystemParameters.WorkArea.Height;
+        }
+        else
+        {
+            MaxWidth = double.PositiveInfinity;
+            MaxHeight = double.PositiveInfinity;
+        }
     }
 
     void Window_Closing(object sender, CancelEventArgs e)

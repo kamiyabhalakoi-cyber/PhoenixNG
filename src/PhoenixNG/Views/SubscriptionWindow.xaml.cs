@@ -63,7 +63,7 @@ public partial class SubscriptionWindow : Window
                 s.LastUpdated = DateTimeOffset.Now;
                 Lst.Items.Refresh();
             }
-            MessageBox.Show(ok ? msg : ("Failed: " + msg), "PhoenixNG");
+            MessageDialog.Show(ok ? msg : ("Failed: " + msg), "PhoenixNG");
         }
         finally { BtnUpdate.IsEnabled = true; }
     }
